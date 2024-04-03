@@ -79,6 +79,7 @@ To exit from the virtual environment, simply run `deactivate`. From here, we can
 | Geocoordinate | `pip install folium branca certifi xyzservices`                                       |
 | 3D            | `pip install pyvista trame vtk trame-vtk meshio pywebview trame-vuetify nest_asyncio` |
 | Spatial       | `pip install squidpy anndata scanpy scikit-misc`                                      |
+
 Next, you’ll need to download Heatmapper from GitHub. You can either download it from the https://github.com/WishartLab/heatmapper2, clicking on the *Code* button, and then *Download ZIP*, or through `git`:
 
 ```bash
