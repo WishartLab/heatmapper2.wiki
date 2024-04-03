@@ -1,5 +1,4 @@
 # Overview
-
 [[assets/Expression.png]]
 *The Expression Heatmap*
 
@@ -13,7 +12,6 @@ For most of the applications, Heatmapper will try to intelligently choose column
 
 Filtering also ignores the order of columns, which means the internal ordering of data does not matter. Heatmapper will look for a Name column, but it does not need to be the first, second, X column unless explicitly specified in the *Format* page.
 ## Tables
-
 [[assets/Table.png]]
 *The Table for Example 1 of the Expression Heatmap*
 
@@ -36,7 +34,6 @@ Additionally, there is also a *Download Table* button, that allows you to downlo
 # Expression
 
 ## Interactive
-
 [[assets/Expression.png]]
 *The Expression Heatmap*
 
@@ -51,7 +48,6 @@ Expression hosts numerous different settings that modifies the output visualizat
 * *Heatmap Features* defines what visibility features should be displayed on the main figure.
 
 ## Dendrogram
-
 [[assets/Dendrogram.png]]
 *Row Dendrogram for Example 1 of the Expression Heatmap*
 
@@ -59,7 +55,20 @@ The Expression Heatmap has two additional entries in the Main Tab: *Row Dendrogr
 * *Dendrogram Orientation* defines the orientation of figure. 
 
 # Pairwise
+[[assets/Pairwise.png]
+*The Pairwise Heatmap*
 
+Pairwise has numerous toggle settings, some of which only apply to certain input types and modes:
+* *Matrix Type* defines what kind of visualization to output. Choices include either *Distance* or *Correlation*. 
+	* If *Distance* is selected, there is an input to provide the *Distance Method* used to calculate the distances between values. See [Here](https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.distance.pdist.html)
+	* If *Correlation* is selected, there is an input to provide the *Correlation Method* used to calculate the correlation between values. See [Here](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.corr.html)
+* *Text Size* defines the size of the text on the axis of the heatmap.
+*  *Interpolation* defines the interpolation algorithm to apply to the figure. This can cause values to bleed together, which may not be wanted.  For more information, see [Here](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.imshow.html)
+* *Color Map* defines the color scheme used to visualize the data. 
+* *Heatmap Features* defines what visibility features should be displayed on the main figure.
+	* The *Data Labels* feature displays the associated value for *each point* on the Heatmap. For large data files, this can be a taxing operation, and likely ineligible to read. 
+* *PDB Chain* is used only when the input file is a PDB file, and defines which Chain within the file should be displayed. See [Here](https://biopython.org/docs/1.75/api/Bio.PDB.PDBParser.html?highlight=get_structure#Bio.PDB.PDBParser.PDBParser.get_structure)
+* *K-Mer Length* is used only when then input file is a FASTA file, and defines K.  See [Here](https://github.com/WishartLab/heatmapper2/blob/21c0439d13c3a02f41db66572ab3cba2226eccd3/pairwise/src/app.py#L45)
 # Image
 
 # Geomap
