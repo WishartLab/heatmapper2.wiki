@@ -70,7 +70,19 @@ Pairwise has numerous toggle settings, some of which only apply to certain input
 * *PDB Chain* is used only when the input file is a PDB file, and defines which Chain within the file should be displayed. See [Here](https://biopython.org/docs/1.75/api/Bio.PDB.PDBParser.html?highlight=get_structure#Bio.PDB.PDBParser.PDBParser.get_structure)
 * *K-Mer Length* is used only when then input file is a FASTA file, and defines K.  See [Here](https://github.com/WishartLab/heatmapper2/blob/21c0439d13c3a02f41db66572ab3cba2226eccd3/pairwise/src/app.py#L45)
 # Image
+[[assets/Image.png]]
+*The Image Heatmap*
 
+Image only has a single mode of visualization, so the follow settings apply universally:
+* *Text Size* defines the size of the text on the axis of the heatmap.
+* *Heatmap Opacity* defines the opacity of the heatmap overlain on the underlying image. Lower values make the background image more visible.
+* *Color Map* defines the color scheme used to visualize the data.
+* *Contour Algorithm* defines the algorithm used to generate the contours of the heatmap. See [Here](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.contourf.html)
+* *Spline Interpolation* defines the method that takes the original data of $X \times Y$ and converts it into a square with shape defined by the *Smoothing Input*. See [Here](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.interp2d.html)
+* *Line Style* defines how the lines for each contour are rendered. See  [Here](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.contourf.html)
+* *Number of Levels* defines the number of contour levels generated. Higher numbers create more refined contours.
+* *Smoothing* defines a value to which input is interpolated, in order to add more detail in the absence of data in the input. Heatmapper interpolates input data to reach the size defined by this variable, which helps with visualization. 
+* *Heatmap Features* defines what visibility features should be displayed on the main figure.
 # Geomap
 
 # Geocoordinate
