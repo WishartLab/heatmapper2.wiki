@@ -99,7 +99,19 @@ Geomap has two modes of visualization, static or temporal, with some changes bet
 * *Range of Interest* defines a minimum and maximum bound to which data in the input will be disregarded if it falls below or above respectively. Note that for Temporal Choropleth’s, these values are applied universally, even if these is a unique column for time stamp.
 * *Download Heatmap* will generate an HTML version of the map that can be locally downloaded. 
 # Geocoordinate
+[[assets/Geocoordinate.png]]
+*The Geocoordinate Heatmap*
 
+Geocoordinate, like Geomap, has both a static and temporal visualization, which changes the functionality and what some settings do:
+* *Temporal Heatmap* will treat input as values over time. The map will have a player that allows for time to visualized like a video, where controls for rewinding, stopping, playing, and setting FPS can be defined. There are some difference in file format between normal Geocoordinate input, and temporal geocoordinate input outlined in the *Format* page.
+* *Uniform Values* determines whether Geocoordinate will use an associated Value column for each data-point, or will assign a uniform value to all data-points. This can be useful is Geocoordinate is incorrectly assigning a column to value data-points, or where no value column exists. If Geocoordinate cannot determine a value column, it will force-enable this option.
+* *Value Column* specifies which column in the input data has the associated values for each longitude, latitude pair. 
+* *Map Type* determines the underlying map type. OpenStreetMap is map used in the original Heatmapper, where CartoDB is a more modern,  grayscale map type.
+* *Heatmap Opacity* defines the opacity of the heatmap overlain on the underlying image. Lower values make the background image more visible.
+* *Size of Points* defines how large each point on the map are visualized. 
+* *Blurring* defines how much points within a similar location bleed into one another. This can make the heatmap appear more homogeneous, rather than being made up of individual points. 
+* *Range of Interest* defines a minimum and maximum bound to which data in the input will be disregarded if it falls below or above respectively. Note that for Temporal Heatmap’s, these values are applied universally, even if these is a unique column for time stamp.
+* *Download Heatmap* will generate an HTML version of the map that can be locally downloaded. 
 # 3D
 
 # Spatial
