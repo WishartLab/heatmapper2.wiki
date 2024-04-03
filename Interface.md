@@ -113,5 +113,14 @@ Geocoordinate, like Geomap, has both a static and temporal visualization, which 
 * *Range of Interest* defines a minimum and maximum bound to which data in the input will be disregarded if it falls below or above respectively. Note that for Temporal Heatmap’s, these values are applied universally, even if these is a unique column for time stamp.
 * *Download Heatmap* will generate an HTML version of the map that can be locally downloaded. 
 # 3D
+[[assets/3D.png]]
+*The 3D Heatmapper*
+
+3D has two modes of operation, one when working with a table of values, and another with textures.
+* *Heatmap Opacity* defines the opacity of the Heatmap, only applicable to table input.
+* *Number of Colors* defines how many colors are used in the Heatmap, essentially defining the number of bins, only applicable to table input. 
+* *Color Map* defines the color scheme used to visualize the data, only applicable to table input
+* *Style* dictates how to render the model. 
+* *Heatmap Features* defines optional features that can modify the appearance of the model.
 
 # Spatial
