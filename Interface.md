@@ -1,0 +1,71 @@
+# Overview
+
+![[Web/heatmapper2.wiki/assets/Expression.png]]
+*The Expression Heatmap*
+
+Heatmapper is a Shiny Application that borrows much of its design from the previous, R-Based iteration. All the applications are structured similarly, with three important parts:
+1. The Navigation Bar. At the top of the window, the Navigation Bar holds a collection of links to the other projects, alongside a link to this About Wiki. Application links open in the same tab to speed up loading, with the about page being opened in a separate tab. 
+2. The Main Tab. The center and focus of the application, where the Heatmap is displayed, the Table to the underlying data can be inspected and modified, and any other functionalities can be displayed (Such as Expression’s Dendrogram tabs).
+3. The Sidebar. On the left of the window, the Sidebar holds all the functionality for selecting examples, uploading files, and all the settings that can be configured for whatever is currently selected in the Main Tab. 
+
+## Column Filtering
+For most of the applications, Heatmapper will try to intelligently choose columns based on a simple white/black listing scheme. When input is provided, Heatmapper will look within the data for column names associated with values such as *Names*, *Values*, or *Dates*, and will remove columns that don’t match what is requested (For example, if looking for a *Names* Column, Heatmapper will exclude column names such as “Longitude”). These values are then presented in the Sidebar, so that the user can make manual changes, or change which column should be used if there are multiple candidates. For more information about this filtering, check the [Source Code](https://github.com/WishartLab/heatmapper2/blob/main/shared/shared.py#L52)
+
+Filtering also ignores the order of columns, which means the internal ordering of data does not matter. Heatmapper will look for a Name column, but it does not need to be the first, second, X column unless explicitly specified in the *Format* page.
+## Tables
+
+![[Table.png]]
+*The Table for Example 1 of the Expression Heatmap*
+
+Almost all of the applications within Heatmapper use tables are their inputs. These are internally stored as `pandas.DataFrames`, which means that they can be sourced from either comma-spaced values, tab-separated values, excel spreadsheets, or any format that can be parsed by `pandas.read_table`. These tables can then be investigated within the *Table* tab. Most of the tab is populated with the table itself, which can be scrolled through as expected; however, the table can also be modified via the controls above the tab:
+* The *Row* input specifies which row the column to modify is located (With the first row being the zeroth row). The *Column* input operates identically.
+* The *Value* input is where the new value for the cell should be input. The value in brackets shows the current value to help with orientation.
+* The *Datatype* input specifies what kind of type the input in *Value* should be interpreted as. Internally, there are three types of data that can be stored within a table: *Integers*, which are whole numbers, *Floating-Point Numbers*, which are decimal numbers, and *Strings*, which are names and other non-numerical values. It’s important to select the correct type, as storing a value as string where a number was expected can cause Heatmapper to raise an error. The choice between Integers and Floats largely depends on the dataset, but Heatmapper is usually smart enough that it doesn’t matter.
+* The *Update* button will commit the currently provided Value into the cell at the Row and Column specified. This change is immediate.
+* The *Reset* button will return the table to the state it was when originally uploaded, undoing any changes made within Heatmapper itself. This change is immediate and cannot be undone.
+
+## Global Settings
+Many of the applications share settings in the Sidebar, which will be discussed in this section. The most important is the Upload/Example inputs, found at the top of the Sidebar. It consists of several components, some of which are conditionally:
+* The *Data Format* link will take you to this About Wiki, where expected data formats are outlined in the *Format* page.
+* The *Source File* input defines whether you want to use an Example Input, or you want to upload your own data to Heatmapper. 
+	* When *Example* is chosen, there is a input to select a specific example, alongside an *Info* hyperlink to provide information about that specific example. In a WebAssembly environment, these files are fetched from online; in a Python environment, they are fetched locally.
+	* When *Upload* is chosen, a file-upload input is provided. These dialogues filter allowed files based on supported file extensions (IE `.csv`, `.txt`, etc). If your file is not showing up, it has an incompatible extension. It is usually possible to override this, but there may be unexpected behavior.
+
+Additionally, there is also a *Download Table* button, that allows you to download the currently loaded input table as `download.csv` You may need to change the extension of this download to match the corresponding type. To download the heatmap itself, simply right-click the figure, and select “Save Image As” to download the figure as a `.png`.
+
+# Expression
+
+## Interactive
+
+![[Web/heatmapper2.wiki/assets/Expression.png]]
+*The Expression Heatmap*
+
+Expression hosts numerous different settings that modifies the output visualization:
+* *Names* specifies the column used for naming. It is often either NAME or UNIQID (In many cases, you can change between these if you want a more verbose name on the heatmap axis).
+* *Clustering Method* defines the Clustering Method used to group the entries in the input. For more information, see [Here](https://docs.scipy.org/doc/scipy/reference/generated/scipy.cluster.hierarchy.linkage.html#scipy.cluster.hierarchy.linkage)
+* *Distance Method* defines the Distance Metric to use. For more information, see [Here](https://docs.scipy.org/doc/scipy/reference/generated/scipy.cluster.hierarchy.linkage.html#scipy.cluster.hierarchy.linkage)
+* *Text Size* defines the size of the text on the axis of the heatmap. 
+* *Scale Type* specifies whether values in a respective cell should be normalized to either its Row, Column, or None.
+* *Interpolation* defines the interpolation algorithm to apply to the figure. This can cause values to bleed together, which may not be wanted.  For more information, see [Here](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.imshow.html)
+* *Color Map* defines the color scheme used to visualize the data. 
+* *Heatmap Features* defines what visibility features should be displayed on the main figure.
+
+## Dendrogram
+
+![[Dendrogram.png]]
+*Row Dendrogram for Example 1 of the Expression Heatmap*
+
+The Expression Heatmap has two additional entries in the Main Tab: *Row Dendrogram* and *Column Dendrogram*. These display the respective dendrogram’s that are affixed to the main figure’s axis.
+* *Dendrogram Orientation* defines the orientation of figure. 
+
+# Pairwise
+
+# Image
+
+# Geomap
+
+# Geocoordinate
+
+# 3D
+
+# Spatial
