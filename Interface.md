@@ -55,7 +55,7 @@ The Expression Heatmap has two additional entries in the Main Tab: *Row Dendrogr
 * *Dendrogram Orientation* defines the orientation of figure. 
 
 # Pairwise
-[[assets/Pairwise.png]
+[[assets/Pairwise.png]]
 *The Pairwise Heatmap*
 
 Pairwise has numerous toggle settings, some of which only apply to certain input types and modes:
