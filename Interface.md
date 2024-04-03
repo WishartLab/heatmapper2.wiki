@@ -1,6 +1,6 @@
 # Overview
 
-![[assets/Expression.png]]
+[[assets/Expression.png]]
 *The Expression Heatmap*
 
 Heatmapper is a Shiny Application that borrows much of its design from the previous, R-Based iteration. All the applications are structured similarly, with three important parts:
@@ -14,7 +14,7 @@ For most of the applications, Heatmapper will try to intelligently choose column
 Filtering also ignores the order of columns, which means the internal ordering of data does not matter. Heatmapper will look for a Name column, but it does not need to be the first, second, X column unless explicitly specified in the *Format* page.
 ## Tables
 
-![[assets/Table.png]]
+[[assets/Table.png]]
 *The Table for Example 1 of the Expression Heatmap*
 
 Almost all of the applications within Heatmapper use tables are their inputs. These are internally stored as `pandas.DataFrames`, which means that they can be sourced from either comma-spaced values, tab-separated values, excel spreadsheets, or any format that can be parsed by `pandas.read_table`. These tables can then be investigated within the *Table* tab. Most of the tab is populated with the table itself, which can be scrolled through as expected; however, the table can also be modified via the controls above the tab:
@@ -37,7 +37,7 @@ Additionally, there is also a *Download Table* button, that allows you to downlo
 
 ## Interactive
 
-![[assets/Expression.png]]
+[[assets/Expression.png]]
 *The Expression Heatmap*
 
 Expression hosts numerous different settings that modifies the output visualization:
@@ -52,7 +52,7 @@ Expression hosts numerous different settings that modifies the output visualizat
 
 ## Dendrogram
 
-![[assets/Dendrogram.png]]
+[[assets/Dendrogram.png]]
 *Row Dendrogram for Example 1 of the Expression Heatmap*
 
 The Expression Heatmap has two additional entries in the Main Tab: *Row Dendrogram* and *Column Dendrogram*. These display the respective dendrogram’s that are affixed to the main figure’s axis.
