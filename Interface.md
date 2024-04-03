@@ -84,7 +84,20 @@ Image only has a single mode of visualization, so the follow settings apply univ
 * *Smoothing* defines a value to which input is interpolated, in order to add more detail in the absence of data in the input. Heatmapper interpolates input data to reach the size defined by this variable, which helps with visualization. 
 * *Heatmap Features* defines what visibility features should be displayed on the main figure.
 # Geomap
+[[assets/Geomap.png]]
+*The Geomap Heatmap*
 
+Geomap has two modes of visualization, static or temporal, with some changes between each:
+* *Specify a GeoJSON File* defines the source for the `.geojson` that is used to lookup locations and their coordinates. If *Provided*, a drop-down input is shown to select a `.geojson` provided by Heatmapper. If data has a corresponding `.geojson`, *Upload* provided a file-upload to use instead.
+* *Temporal Choropleth* defines whether the input should be interpreted as data over time, which can be navigated with a time slider embedded into the map. The input semantics of Temporal Choropleths can differ from regular choropleths, consult the *Format* page for details
+* *Key* specifies the column name Heatmapper will use to determine names, associated with values with the `.geojson`. These values must match; the *GeoJSON* tab on the Main Tab provides a immutable table of the names within the latter, which can be used to modify the values in input via the *Table* tab.
+* *Value* specifies which column has the data that should be plotted. If *Temporal Choropleth* is specified, and the data does not have an associated Temporal column, this value is disregarded.
+* *Map Type* determines the underlying map type. OpenStreetMap is map used in the original Heatmapper, where CartoDB is a more modern,  grayscale map type.
+* *Color Map* defines the color scheme used to visualize the data.
+* *Heatmap Opacity* defines the opacity of the heatmap overlain on the underlying image. Lower values make the background image more visible.
+* *Number of Colors* defines how many colors should be used in the Heatmap. In essence, this controls the number of bins that data is put into.
+* *Range of Interest* defines a minimum and maximum bound to which data in the input will be disregarded if it falls below or above respectively. Note that for Temporal Choropleth’s, these values are applied universally, even if these is a unique column for time stamp.
+* *Download Heatmap* will generate an HTML version of the map that can be locally downloaded. 
 # Geocoordinate
 
 # 3D
