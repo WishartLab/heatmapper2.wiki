@@ -11,5 +11,31 @@ If your browser and system supports it, Heatmapper will run as a client-side, WA
 
 Use the sidebar on the right to navigate through the documentation. For each heatmap, you can find general information about the heatmap is for, the input files that it supports, and a description of the settings and features that can be modified within the interface. For an outline of the interface, and an explanation of the various settings for each application, see the *Interface* page. For an outline of the support file formats each application supports, see the *Format* page.
 
+## Heatmap Overview
 
+| Heatmap                                                                                 | Operating Mode         |                                                                                                                                                                             | Screenshot                   |
+| --------------------------------------------------------------------------------------- | ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- |
+| [Expression](https://wishartlab.github.io/heatmapper2/expression/site/index.html)       | All Modes              | Displays unclustered (or previously clustered) data from transcriptomic (microarray or RNAseq), proteomic or metabolomic experiments.                                       | [[assets/Expression.png]]    |
+| [Pairwise](https://wishartlab.github.io/heatmapper2/pairwise/site/index.html)           | All Modes              | Displays two sub-classes of heatmaps: display all pairwise distances between the points in a data set or display correlations between all pairs of variables in a data set. | [[assets/Pairwise.png]]      |
+| [Image](https://wishartlab.github.io/heatmapper2/image/site/index.html)                 | All Modes              | Display a heatmap over any image.                                                                                                                                           | [[assets/Image.png]]         |
+| [Geomap](https://wishartlab.github.io/heatmapper2/geomap/site/index.html)               | All Modes              | Display a heatmap based on country, state, province etc. political boundaries.                                                                                              | [[assets/Geomap.png]]        |
+| [Geocoordinate](https://wishartlab.github.io/heatmapper2/geocoordinate/site/index.html) | All Modes              | Display data on geospatial coordinates (latitude and longitude).                                                                                                            | [[assets/Geocoordinate.png]] |
+| [3D](http://35.208.86.138:8005)                                                         | No WebAssembly Support | Displays data or textures on a 3D, interactive model.                                                                                                                       | [[assets/3D.png]]            |
+| [Spatial](http://35.208.86.138:8006)                                                    | No WebAssembly Support | Display spatial transcriptomic data, and visualize various related metrics.                                                                                                 | [[assets/Spatial.png]]       |
+
+## References
+
+Thanks to the following libraries for making Heatmapper possible:
+* [Shiny](https://shiny.posit.co/py/)
+* [Matplotlib](https://matplotlib.org/)
+* [SciPy](https://scipy.org/)
+* [Pandas](https://pandas.pydata.org/)
+* [Biopython](https://biopython.org/)
+* [Folium](https://python-visualization.github.io/folium/latest/)
+* [PyVista](https://pyvista.org/)
+* [Trame](https://kitware.github.io/trame/)
+* [Squidpy](https://squidpy.readthedocs.io/en/stable/#)
+* [AnnData](https://anndata.readthedocs.io/en/latest/)
+* [Scanpy](https://scanpy.readthedocs.io/en/stable/)
+* [Scikit-Misc](https://has2k1.github.io/scikit-misc/stable/)
 
