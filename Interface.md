@@ -124,3 +124,54 @@ Geocoordinate, like Geomap, has both a static and temporal visualization, which 
 * *Heatmap Features* defines optional features that can modify the appearance of the model.
 
 # Spatial
+
+## Interactive
+[[assets/Spatial.png]]
+*The Spatial Heatmapper*
+
+Spatial has numerous different visualizations, with a wealth of functionality for each type. The *Interactive Tab* contains the most settings:
+* *Static* is the statistic to be calculated. Options include:
+	* Moran’s I auto-correlation: See [Here](https://en.wikipedia.org/wiki/Moran%27s_I)
+	* Geary’s C auto-correlation: “A measure of spatial auto-correlation that attempts to determine if observations of the same variable are spatially autocorrelated globally". See [Here](https://en.wikipedia.org/wiki/Geary%27s_C)
+	* Sepal Score: “Simulates a diffusion process to quantify spatial structure in tissue.” See [Here](https://academic.oup.com/bioinformatics/article/37/17/2644/6168120)
+* *Permutations* defines the number of permutations for the permutation test. See [Here](https://squidpy.readthedocs.io/en/stable/api/squidpy.gr.spatial_autocorr.html)
+* *P-Value Distribution* defines whether to use two-tailed or one-trailed p-values. See [Here](https://squidpy.readthedocs.io/en/stable/api/squidpy.gr.spatial_autocorr.html)
+* *Correlation Method* defines the correlation method used. See [Here](https://www.statsmodels.org/stable/generated/statsmodels.stats.multitest.multipletests.html#statsmodels.stats.multitest.multipletests)
+* *Annotation Keys* defines which key is used for annotation within the variables/genes. See [Here](https://squidpy.readthedocs.io/en/stable/api/squidpy.pl.spatial_scatter.html)
+* *Color Map* defines the color scheme used to visualize the data.
+* *Shape* defines whether the shape of the individual points on the heatmap.
+* *Image Opacity* defines the opacity of the underlying image behind the data.
+* *Data Opacity* defines the opacity of the data rendered on top of the image.
+* *Heatmap Features* defines optional features that can modify the appearance of the heatmap.
+
+## Centrality Scores
+[[assets/Centrality.png]]
+*Closeness Centrality computed for Example 1*
+
+Centrality Score has one major setting to determine which score is visualized:
+* *Score* defines which score is displayed. Options include:
+	* *Closeness Centrality*: measure of how close the group is to other nodes.
+	* *Average Clustering*: measure of the degree to which nodes cluster together.
+	* *Degree Centrality*: fraction of non-group members connected to group member
+See [Here](https://squidpy.readthedocs.io/en/stable/api/squidpy.gr.centrality_scores.html)
+
+## Ripley’s Function
+[[assets/Ripley.png]]
+*Ripley’s L-Function computed for Example 1*
+
+Ripley’s have two settings to determine which function is used, and the metric to compute it:
+* *Function* defines which function should be used. Options include:
+	* *L*: “[A] descriptive statistic for detecting deviations from spatial homogeneity.” See [Here](https://en.wikipedia.org/wiki/Spatial_descriptive_statistics#Ripley's_K_and_L_functions)
+	* *F*: "Works by analyzing the distance _to_ points in the pattern from locations in empty space." See [Here](https://geographicdata.science/book/notebooks/08_point_pattern_analysis.html)
+	* *G*: “Summarizes the distances between each point in the pattern and its nearest neighbor.” See [Here](https://geographicdata.science/book/notebooks/08_point_pattern_analysis.html)
+* *Distance Method* defines the Distance Metric to use. For more information, see [Here](https://docs.scipy.org/doc/scipy/reference/generated/scipy.cluster.hierarchy.linkage.html#scipy.cluster.hierarchy.linkage)
+
+## Co-Occurrence
+[[assets/Occurrence.png]]
+*Co-Occurrence computed for Example 1*
+
+Co-Occurrence has two different forms of visualization:
+* *Graph Type* defines whether to visualize co-occurrence in a scatter plot, or in a line plot.
+	* If *Line* is selected, the *Cluster* will need to be defined.
+* *Distance Interval* defines the interval at which co-occurrence is computed. See [Here](https://squidpy.readthedocs.io/en/stable/api/squidpy.gr.co_occurrence.html)
+* *Splits* defines the number of splits in which to divide spatial coordinates. Leaving it at $0$ will tell Heatmapper to automatically choose a sensible value. See [Here](https://squidpy.readthedocs.io/en/stable/api/squidpy.gr.co_occurrence.html)
