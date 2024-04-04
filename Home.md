@@ -2,7 +2,7 @@
 
 Welcome to the Heatmapper Documentation! This documentation refers to [Heatmapper 2](https://wishartlab.github.io/heatmapper2). If you’re using the older, R-Based Heatmapper hosted at [http://heatmapper.ca](http://heatmapper.ca), you should looked [here](http://heatmapper.ca/about/instructions/) for relevant information.
 
-If you’ve used the legacy Heatmapper, you may want to look at the *Running* page to see what’s new between versions, or if you want to better understand the core technologies used by the project. In summary, there are three ways to run Heatmapper:
+If you’ve used the legacy Heatmapper, you may want to look at [Running](https://github.com/WishartLab/heatmapper2/wiki/Running) to see what’s new between versions, or if you want to better understand the core technologies used by the project. In summary, there are three ways to run Heatmapper:
 1. As a Web-Assembly, Client-Side application run in your browser, hosted at https://wishartlab.github.io/heatmapper2
 2. As a PyShiny, Server-Side application run in your browser, hosted at http://35.208.86.138
 3. As a Python application from your computer. See [Running](https://github.com/WishartLab/heatmapper2/wiki/Running) for details.
