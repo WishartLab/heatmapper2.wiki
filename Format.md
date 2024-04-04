@@ -24,6 +24,7 @@ This document refers to *Column Types*, which are a set of common column names a
 | Cluster     | CELL TYPE, CELLTYPE_MAPPED_REFINED, CLUSTER, CELL_CLASS, CELL_SUBCLASS, CELL_CLUSTER                                                                             |
 | Free        | *Free dictates that Heatmapper does not expect a standardized column name. However, it will still filter out all the other column names mentioned in this table* |
 | Spatial     | SPATIAL                                                                                                                                                          |
+
 This document will use italicized references to these column types. So when a Heatmap uses a *Name* column, Heatmapper will use any column that matches the above values. If multiple values exist, the heatmap usually offers a drop down in its respective sidebar to manually choose one. 
 
 Note: There is no limitation on the size of input, either file size, or dimensions. However, when running under WebAssembly, files will be loaded into RAM, which could cause performance issues if the client computer lacks sufficient free memory. Additionally, arbitrary limitations may be imposed on server in order to balance demand.
