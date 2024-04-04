@@ -125,6 +125,8 @@ Geocoordinate, like Geomap, has both a static and temporal visualization, which 
 
 # Spatial
 
+One important deviation across all of Spatial’s visualization is that the *Download Table* button will save user-uploaded files into a single `h5ad` file, that can be re-read by Heatmapper at a later date. Importantly, calculations, such as centrality scores and co-occurrence, are saved into this file, which means subsequent loads of the application with this file will not need to re-compute these values. 
+
 ## Interactive
 [[assets/Spatial.png]]
 *The Spatial Heatmapper*
