@@ -10,7 +10,7 @@ Heatmapper is a Shiny Application that borrows much of its design from the previ
 ## Column Filtering
 For most of the applications, Heatmapper will try to intelligently choose columns based on a simple white/black listing scheme. When input is provided, Heatmapper will look within the data for column names associated with values such as *Names*, *Values*, or *Dates*, and will remove columns that don’t match what is requested (For example, if looking for a *Names* Column, Heatmapper will exclude column names such as “Longitude”). These values are then presented in the Sidebar, so that the user can make manual changes, or change which column should be used if there are multiple candidates. For more information about this filtering, check the [Source Code](https://github.com/WishartLab/heatmapper2/blob/main/shared/shared.py#L52)
 
-Filtering also ignores the order of columns, which means the internal ordering of data does not matter. Heatmapper will look for a Name column, but it does not need to be the first, second, X column unless explicitly specified in the *Format* page.
+Filtering also ignores the order of columns, which means the internal ordering of data does not matter. Heatmapper will look for a Name column, but it does not need to be the first, second, X column unless explicitly specified in [Format](https://github.com/WishartLab/heatmapper2/wiki/Format)
 ## Tables
 [[assets/Table.png]]
 *The Table for Example 1 of the Expression Heatmap*
@@ -24,7 +24,7 @@ Almost all of the applications within Heatmapper use tables are their inputs. Th
 
 ## Global Settings
 Many of the applications share settings in the Sidebar, which will be discussed in this section. The most important is the Upload/Example inputs, found at the top of the Sidebar. It consists of several components, some of which are conditionally:
-* The *Data Format* link will take you to this About Wiki, where expected data formats are outlined in the *Format* page.
+* The *Data Format* link will take you to this About Wiki, where expected data formats are outlined in [Format](https://github.com/WishartLab/heatmapper2/wiki/Format).
 * The *Source File* input defines whether you want to use an Example Input, or you want to upload your own data to Heatmapper. 
 	* When *Example* is chosen, there is a input to select a specific example, alongside an *Info* hyperlink to provide information about that specific example. In a WebAssembly environment, these files are fetched from online; in a Python environment, they are fetched locally.
 	* When *Upload* is chosen, a file-upload input is provided. These dialogues filter allowed files based on supported file extensions (IE `.csv`, `.txt`, etc). If your file is not showing up, it has an incompatible extension. It is usually possible to override this, but there may be unexpected behavior.
@@ -89,7 +89,7 @@ Image only has a single mode of visualization, so the follow settings apply univ
 
 Geomap has two modes of visualization, static or temporal, with some changes between each:
 * *Specify a GeoJSON File* defines the source for the `.geojson` that is used to lookup locations and their coordinates. If *Provided*, a drop-down input is shown to select a `.geojson` provided by Heatmapper. If data has a corresponding `.geojson`, *Upload* provided a file-upload to use instead.
-* *Temporal Choropleth* defines whether the input should be interpreted as data over time, which can be navigated with a time slider embedded into the map. The input semantics of Temporal Choropleths can differ from regular choropleths, consult the *Format* page for details
+* *Temporal Choropleth* defines whether the input should be interpreted as data over time, which can be navigated with a time slider embedded into the map. The input semantics of Temporal Choropleths can differ from regular choropleths, consult [Format](https://github.com/WishartLab/heatmapper2/wiki/Format) for details
 * *Key* specifies the column name Heatmapper will use to determine names, associated with values with the `.geojson`. These values must match; the *GeoJSON* tab on the Main Tab provides a immutable table of the names within the latter, which can be used to modify the values in input via the *Table* tab.
 * *Value* specifies which column has the data that should be plotted. If *Temporal Choropleth* is specified, and the data does not have an associated Temporal column, this value is disregarded.
 * *Map Type* determines the underlying map type. OpenStreetMap is map used in the original Heatmapper, where CartoDB is a more modern,  grayscale map type.
@@ -103,7 +103,7 @@ Geomap has two modes of visualization, static or temporal, with some changes bet
 *The Geocoordinate Heatmap*
 
 Geocoordinate, like Geomap, has both a static and temporal visualization, which changes the functionality and what some settings do:
-* *Temporal Heatmap* will treat input as values over time. The map will have a player that allows for time to visualized like a video, where controls for rewinding, stopping, playing, and setting FPS can be defined. There are some difference in file format between normal Geocoordinate input, and temporal geocoordinate input outlined in the *Format* page.
+* *Temporal Heatmap* will treat input as values over time. The map will have a player that allows for time to visualized like a video, where controls for rewinding, stopping, playing, and setting FPS can be defined. There are some difference in file format between normal Geocoordinate input, and temporal geocoordinate input outlined in [Format](https://github.com/WishartLab/heatmapper2/wiki/Format).
 * *Uniform Values* determines whether Geocoordinate will use an associated Value column for each data-point, or will assign a uniform value to all data-points. This can be useful is Geocoordinate is incorrectly assigning a column to value data-points, or where no value column exists. If Geocoordinate cannot determine a value column, it will force-enable this option.
 * *Value Column* specifies which column in the input data has the associated values for each longitude, latitude pair. 
 * *Map Type* determines the underlying map type. OpenStreetMap is map used in the original Heatmapper, where CartoDB is a more modern,  grayscale map type.
