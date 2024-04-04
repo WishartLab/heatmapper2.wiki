@@ -92,3 +92,12 @@ If you’re using Windows, or only want to run a few applications, you’ll need
 * For Python: enter the `src` directory and run `shiny run -p [port]`, where `port` is the port to open on the local computer. If omitted, it defaults to 8000.
 * For WebAssembly. simply run `python -m http.server --directory site --bind localhost [port]` with the desired port.
 
+Some of Spatial’s example files are stored using Git’s LFS extension. To fetch those, you’ll need to download the repository through the `git` command mentioned above, and install the extension from [here](https://git-lfs.com/). Then, run the following commands from the `heatmapper2` directory:
+
+```bash
+git lfs install
+git lfs checkout
+```
+
+The files should then be populated with their content. 
+
