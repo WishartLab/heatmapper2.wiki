@@ -51,14 +51,17 @@ For sake of consistency, Python Code should:
 1. Always use `from` imports, rather than importing the entire module: Do `from shiny import App`, not `import shiny`
 2. Use double quotes rather than single quotes for strings
 3. Use tabs, rather than spaces
-4. Prefer code that is more concise. If a function only has a single line, put in the function definition, such as `async def Reset(): await DataCache.Purge(input)`
-5. Strive to consistently document the code-base. All non-trivial functions should have doc strings, which should follow Doxygen format. 
-6. Always use `reactive.event` to explicitly define what inputs will change a particular output. 
-7. Use `shared.py` definitions over creating something custom. If functionality is missing, add it to the `shared.py` implementation.
-8. Always use the `Cache` object for handling input
-9. Always use the `Filter` function to determine column names. 
-10. Always use the `NavBar` function to create a navigation bar shared across all applications.
-11. `shared.py` should always be a symlink within the `src` folder. Do not copy it.
+4. For naming convention:
+	1. Local variables should use `snake_case`
+	2. Global variables, functions, classes, and Shiny IDs should use `PascalCase`
+5. Prefer code that is more concise. If a function only has a single line, put in the function definition, such as `async def Reset(): await DataCache.Purge(input)`
+6. Strive to consistently document the code-base. All non-trivial functions should have doc strings, which should follow Doxygen format. 
+7. Always use `reactive.event` to explicitly define what inputs will change a particular output. 
+8. Use `shared.py` definitions over creating something custom. If functionality is missing, add it to the `shared.py` implementation.
+9. Always use the `Cache` object for handling input
+10. Always use the `Filter` function to determine column names. 
+11. Always use the `NavBar` function to create a navigation bar shared across all applications.
+12. `shared.py` should always be a symlink within the `src` folder. Do not copy it.
 
 When creating a new Application, there’s a few things to note:
 1. You should create a `DataCache` variable from the `shared.Cache` class, which will handle all your user-input. This should be in the `server` function.
