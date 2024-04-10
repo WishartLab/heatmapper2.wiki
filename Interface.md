@@ -45,6 +45,7 @@ Expression hosts numerous different settings that modifies the output visualizat
 * *Scale Type* specifies whether values in a respective cell should be normalized to either its Row, Column, or None.
 * *Interpolation* defines the interpolation algorithm to apply to the figure. This can cause values to bleed together, which may not be wanted.  For more information, see [Here](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.imshow.html)
 * *Color Map* defines the color scheme used to visualize the data. 
+	* If “Custom” is chosen, Heatmapper will offer three input drop downs to select a Low, Middle, and High color respectively.
 * *Heatmap Features* defines what visibility features should be displayed on the main figure.
 
 ## Dendrogram
@@ -65,6 +66,7 @@ Pairwise has numerous toggle settings, some of which only apply to certain input
 * *Text Size* defines the size of the text on the axis of the heatmap.
 *  *Interpolation* defines the interpolation algorithm to apply to the figure. This can cause values to bleed together, which may not be wanted.  For more information, see [Here](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.imshow.html)
 * *Color Map* defines the color scheme used to visualize the data. 
+	* If “Custom” is chosen, Heatmapper will offer three input drop downs to select a Low, Middle, and High color respectively.
 * *Heatmap Features* defines what visibility features should be displayed on the main figure.
 	* The *Data Labels* feature displays the associated value for *each point* on the Heatmap. For large data files, this can be a taxing operation, and likely ineligible to read. 
 * *PDB Chain* is used only when the input file is a PDB file, and defines which Chain within the file should be displayed. See [Here](https://biopython.org/docs/1.75/api/Bio.PDB.PDBParser.html?highlight=get_structure#Bio.PDB.PDBParser.PDBParser.get_structure)

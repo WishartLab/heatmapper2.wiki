@@ -21,7 +21,7 @@ Use the sidebar on the right to navigate through the documentation. For each hea
 | [Geomap](https://wishartlab.github.io/heatmapper2/geomap/site/index.html)               | All Modes              | Display a heatmap based on country, state, province etc. political boundaries.                                                                                              | [[assets/Geomap.png]]        |
 | [Geocoordinate](https://wishartlab.github.io/heatmapper2/geocoordinate/site/index.html) | All Modes              | Display data on geospatial coordinates (latitude and longitude).                                                                                                            | [[assets/Geocoordinate.png]] |
 | [3D](http://35.208.86.138:8005)                                                         | No WebAssembly Support | Displays data or textures on a 3D, interactive model.                                                                                                                       | [[assets/3D.png]]            |
-| [Spatial](http://35.208.86.138:8006)                                                    | No WebAssembly Support | Display spatial transcriptomic data, and visualize various related metrics.                                                                                                 | [[assets/Spatial.png]]       |
+| [Spatial](http://35.208.86.138:8006)                                                    | No WebAssembly Support | Display spatial molecular data, and visualize various related metrics.                                                                                                      | [[assets/Spatial.png]]       |
 
 ## References
 
