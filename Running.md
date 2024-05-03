@@ -76,7 +76,7 @@ To exit from the virtual environment, simply run `deactivate`. From here, we can
 | Pairwise      | `pip install biopython`                                                               |
 | Image         | -                                                                                     |
 | Geomap        | `pip install folium branca certifi xyzservices`                                       |
-| Geocoordinate | `pip install folium branca certifi xyzservices`                                       |
+| Geocoordinate | `pip install folium branca certifi xyzservices scipy`                                 |
 | 3D            | `pip install pyvista trame vtk trame-vtk meshio pywebview trame-vuetify nest_asyncio` |
 | Spatial       | `pip install squidpy anndata scanpy scikit-misc`                                      |
 
