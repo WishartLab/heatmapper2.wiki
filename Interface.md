@@ -142,6 +142,7 @@ Spatial has numerous different visualizations, with a wealth of functionality fo
 	* Geary’s C auto-correlation: “A measure of spatial auto-correlation that attempts to determine if observations of the same variable are spatially autocorrelated globally". See [Here](https://en.wikipedia.org/wiki/Geary%27s_C)
 	* Sepal Score: “Simulates a diffusion process to quantify spatial structure in tissue.” See [Here](https://academic.oup.com/bioinformatics/article/37/17/2644/6168120)
 * *Annotation Keys* defines which keys are used for annotation within the variables/genes. See [Here](https://squidpy.readthedocs.io/en/stable/api/squidpy.pl.spatial_scatter.html) More than one can be specified, which are displayed next to one another.
+	* The Annotation Key dialog often has hundreds, if not thousands of keys depending on the dataset. You can type in the input box to filter the keys to what you’re looking for, as they typically aren’t alphabetically sorted.
 * *Color Map* defines the color scheme used to visualize the data.
 * *Shape* defines whether the shape of the individual points on the heatmap.
 * *Image Opacity* defines the opacity of the underlying image behind the data.
