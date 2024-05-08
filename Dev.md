@@ -56,7 +56,6 @@ For sake of consistency, Python Code should:
 	2. Global variables, functions, classes, and Shiny IDs should use `PascalCase`
 5. Prefer code that is more concise. If a function only has a single line, put in the function definition, such as `async def Reset(): await DataCache.Purge(input)`
 6. Strive to consistently document the code-base. All non-trivial functions should have doc strings, which should follow Doxygen format. 
-7. Always use `reactive.event` to explicitly define what inputs will change a particular output. 
 8. Use `shared.py` definitions over creating something custom. If functionality is missing, add it to the `shared.py` implementation.
 9. Always use the `Cache` object for handling input
 10. Always use the `Filter` function to determine column names. 
@@ -67,13 +66,11 @@ When creating a new Application, there’s a few things to note:
 1. You should create a `DataCache` variable from the `shared.Cache` class, which will handle all your user-input. This should be in the `server` function.
 2. If you need to extend the `Cache`, such as adding more file-types, create a function that you can pass to the `Cache` call.
 	1. Treat it like a switch statement. You will be passed a single argument, `path`. Compare against the suffix to see if it matches your custom file type. If it doesn’t, return `DataCache.DefaultHandler(path)`. Do not modify the Default Handler, it bogs down all the applications.
-3. When you create a `NavBar` within the `app_ui`, pass a the name of project so it knows which project to highlight in the bar. You’ll need to modify the function within `shared.py` to add your project to the bar.
 4. `FileSelection` should be used to generate the UI for uploading/selecting input. Importantly:
 	1. It will create Shiny input IDs `SourceFile` for whether the user is selecting Upload/Example. `File` for the user-uploaded file, and `Example` for the selected example. Additionally, it will create the `ExampleInfoButton` and `ExampleInfo` IDs. ID conflicts cause Shiny to fail.
 	2. You will need to manually set `ExampleInfo`. The easiest way to is to make a reactive function that looks at a dictionary defined in the `server`: `def ExampleInfo(): return Info[input.Example()]`
 	3. The `multiple` argument should be used with caution. It requires you do manually handle parsing input. See Spatial for an implementation
 5. The `MainTab` function supports adding additional tabs via the `*args` argument. See Spatial or Expression for implementations. It will create IDs: `Interactive`, which should be your main page Heatmap, `Table`, which you shouldn’t need to touch, as it handles creating all the associated values, and itself has an ID of `MainTab`. You may need to add ID’s `Update` and `Reset` so that your reactive functions update when the user updates the table.
-6. You will need to create an `UpdateTableValue` function in the server, that will update the value displayed in the Table view. All applications are implementations you can check.
 7. You will need to manually Filter columns. This involves calling `Filter` in a reactive function with the following arguments:
 	1. The input, usually `(await DataCache.Load(input).columns`
 	2. The type of column to look for, see `shared.py` for values.

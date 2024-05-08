@@ -15,12 +15,9 @@ Filtering also ignores the order of columns, which means the internal ordering o
 [[assets/Table.png]]
 *The Table for Example 1 of the Expression Heatmap*
 
-Almost all of the applications within Heatmapper use tables are their inputs. These are internally stored as `pandas.DataFrames`, which means that they can be sourced from either comma-spaced values, tab-separated values, excel spreadsheets, or any format that can be parsed by `pandas.read_table`. These tables can then be investigated within the *Table* tab. Most of the tab is populated with the table itself, which can be scrolled through as expected; however, the table can also be modified via the controls above the tab:
-* The *Row* input specifies which row the column to modify is located (With the first row being the zeroth row). The *Column* input operates identically.
-* The *Value* input is where the new value for the cell should be input. The value in brackets shows the current value to help with orientation.
-* The *Datatype* input specifies what kind of type the input in *Value* should be interpreted as. Internally, there are three types of data that can be stored within a table: *Integers*, which are whole numbers, *Floating-Point Numbers*, which are decimal numbers, and *Strings*, which are names and other non-numerical values. It’s important to select the correct type, as storing a value as string where a number was expected can cause Heatmapper to raise an error. The choice between Integers and Floats largely depends on the dataset, but Heatmapper is usually smart enough that it doesn’t matter.
-* The *Update* button will commit the currently provided Value into the cell at the Row and Column specified. This change is immediate.
-* The *Reset* button will return the table to the state it was when originally uploaded, undoing any changes made within Heatmapper itself. This change is immediate and cannot be undone.
+Almost all of the applications within Heatmapper use tables are their inputs. These are internally stored as `pandas.DataFrames`, which means that they can be sourced from either comma-spaced values, tab-separated values, excel spreadsheets, or any format that can be parsed by `pandas.read_table`. With the exception of Spatial, all Tables within Heatmapper can be directly modified; to do this, simply double-click on the cell in the table to modify, and you will be able to input a new value for that cell. When on the table tab, the sidebar is populated with relevant settings:
+* The *Datatype* radio buttons define what the newly inserted information should be inserted as. For non-name columns, these should be either integers (Whole numbers) or floating (decimal numbers). Trying to place a string in a location where Heatmapper expects data can cause errors. 
+* The *Reset Values* button erases any session modifications made to the table, returning it to the original state. This is useful if modification have caused errors, but values cannot be restored after being reset!
 
 ## Global Settings
 Many of the applications share settings in the Sidebar, which will be discussed in this section. The most important is the Upload/Example inputs, found at the top of the Sidebar. It consists of several components, some of which are conditionally:
@@ -45,7 +42,8 @@ Expression hosts numerous different settings that modifies the output visualizat
 * *Scale Type* specifies whether values in a respective cell should be normalized to either its Row, Column, or None.
 * *Interpolation* defines the interpolation algorithm to apply to the figure. This can cause values to bleed together, which may not be wanted.  For more information, see [Here](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.imshow.html)
 * *Color Map* defines the color scheme used to visualize the data. 
-	* If “Custom” is chosen, Heatmapper will offer three input drop downs to select a Low, Middle, and High color respectively.
+	* If the *Custom* checkbox is enabled, the drop-down input will be replaced with a variable text field. You can then select colors from a drop-down, which will populate the field. Heatmapper will use the selected colors to create a color-map, with the first color representing low values, and the last color representing high values. There is no maximum to the amount of colors used, and they will create a linear segmented color map. A minimum of two colors are needed.
+* *Number of Bins* controls the amount of distinctive bins used to create the color map. Fewer bins means fewer shades derived from the defined colors.
 * *Heatmap Features* defines what visibility features should be displayed on the main figure.
 
 ## Dendrogram
@@ -65,8 +63,9 @@ Pairwise has numerous toggle settings, some of which only apply to certain input
 	* If *Correlation* is selected, there is an input to provide the *Correlation Method* used to calculate the correlation between values. See [Here](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.corr.html)
 * *Text Size* defines the size of the text on the axis of the heatmap.
 *  *Interpolation* defines the interpolation algorithm to apply to the figure. This can cause values to bleed together, which may not be wanted.  For more information, see [Here](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.imshow.html)
-* *Color Map* defines the color scheme used to visualize the data. 
-	* If “Custom” is chosen, Heatmapper will offer three input drop downs to select a Low, Middle, and High color respectively.
+*  *Color Map* defines the color scheme used to visualize the data. 
+	* If the *Custom* checkbox is enabled, the drop-down input will be replaced with a variable text field. You can then select colors from a drop-down, which will populate the field. Heatmapper will use the selected colors to create a color-map, with the first color representing low values, and the last color representing high values. There is no maximum to the amount of colors used, and they will create a linear segmented color map. A minimum of two colors are needed.
+* *Number of Bins* controls the amount of distinctive bins used to create the color map. Fewer bins means fewer shades derived from the defined colors.
 * *Heatmap Features* defines what visibility features should be displayed on the main figure.
 	* The *Data Labels* feature displays the associated value for *each point* on the Heatmap. For large data files, this can be a taxing operation, and likely ineligible to read. 
 * *PDB Chain* is used only when the input file is a PDB file, and defines which Chain within the file should be displayed. See [Here](https://biopython.org/docs/1.75/api/Bio.PDB.PDBParser.html?highlight=get_structure#Bio.PDB.PDBParser.PDBParser.get_structure)
@@ -81,7 +80,6 @@ Image only has a single mode of visualization, so the follow settings apply univ
 * *Color Map* defines the color scheme used to visualize the data.
 * *Contour Algorithm* defines the algorithm used to generate the contours of the heatmap. See [Here](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.contourf.html)
 * *Spline Interpolation* defines the method that takes the original data of $X \times Y$ and converts it into a square with shape defined by the *Smoothing Input*. See [Here](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.interp2d.html)
-* *Line Style* defines how the lines for each contour are rendered. See  [Here](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.contourf.html)
 * *Number of Levels* defines the number of contour levels generated. Higher numbers create more refined contours.
 * *Smoothing* defines a value to which input is interpolated, in order to add more detail in the absence of data in the input. Heatmapper interpolates input data to reach the size defined by this variable, which helps with visualization. 
 * *Heatmap Features* defines what visibility features should be displayed on the main figure.
@@ -130,6 +128,10 @@ Geocoordinate, like Geomap, has both a static and temporal visualization, which 
 
 One important deviation across all of Spatial’s visualization is that the *Download Table* button will save user-uploaded files into a single `h5ad` file, that can be re-read by Heatmapper at a later date. Importantly, calculations, such as centrality scores and co-occurrence, are saved into this file, which means subsequent loads of the application with this file will not need to re-compute these values. 
 
+As mentioned in the *Table* section, Spatial’s data cannot be directly modified, only viewed in its respective tab. However, due to the nature of Spatial’s input, the Table Tab has a *Table* radio input, as there are two distinct tables that can be output from the input:
+* *Observations* are values from the counts file.
+* *Variable* are values that are calculated by Spatial for the various statistics it can output.
+
 ## Interactive
 [[assets/Spatial.png]]
 *The Spatial Heatmapper*
@@ -139,15 +141,15 @@ Spatial has numerous different visualizations, with a wealth of functionality fo
 	* Moran’s I auto-correlation: See [Here](https://en.wikipedia.org/wiki/Moran%27s_I)
 	* Geary’s C auto-correlation: “A measure of spatial auto-correlation that attempts to determine if observations of the same variable are spatially autocorrelated globally". See [Here](https://en.wikipedia.org/wiki/Geary%27s_C)
 	* Sepal Score: “Simulates a diffusion process to quantify spatial structure in tissue.” See [Here](https://academic.oup.com/bioinformatics/article/37/17/2644/6168120)
-* *Permutations* defines the number of permutations for the permutation test. See [Here](https://squidpy.readthedocs.io/en/stable/api/squidpy.gr.spatial_autocorr.html)
-* *P-Value Distribution* defines whether to use two-tailed or one-trailed p-values. See [Here](https://squidpy.readthedocs.io/en/stable/api/squidpy.gr.spatial_autocorr.html)
-* *Correlation Method* defines the correlation method used. See [Here](https://www.statsmodels.org/stable/generated/statsmodels.stats.multitest.multipletests.html#statsmodels.stats.multitest.multipletests)
-* *Annotation Keys* defines which key is used for annotation within the variables/genes. See [Here](https://squidpy.readthedocs.io/en/stable/api/squidpy.pl.spatial_scatter.html)
+* *Annotation Keys* defines which keys are used for annotation within the variables/genes. See [Here](https://squidpy.readthedocs.io/en/stable/api/squidpy.pl.spatial_scatter.html) More than one can be specified, which are displayed next to one another.
 * *Color Map* defines the color scheme used to visualize the data.
 * *Shape* defines whether the shape of the individual points on the heatmap.
 * *Image Opacity* defines the opacity of the underlying image behind the data.
 * *Data Opacity* defines the opacity of the data rendered on top of the image.
+* *Columns* define how many keys are plotted horizontally before a new row is plotted below. 
+* *Spacing* defines the amount of space between plots, in case screen size / column size puts them too close together.
 * *Heatmap Features* defines optional features that can modify the appearance of the heatmap.
+	* Due to quirk between Shiny and Squidpy, the *Legend* cannot be rendered unless more than one annotation key is specified.
 
 ## Centrality Scores
 [[assets/Centrality.png]]
