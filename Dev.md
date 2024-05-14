@@ -78,3 +78,20 @@ When creating a new Application, there’s a few things to note:
 ### Rebasing
 
 When changes are made within the code-base, they are not reflected in the WebAssembly site, which can cause incongruity when pushed to GitHub. From a particular application, run `shinylive export src site` to update it. Alternatively, run the `rebase.sh` script at the root of the repository to perform this action across all applications. 
+
+## Configuration
+Heatmapper is designed to be easily deployed for different purposes, and to this effect most of the interface can be modified without having to modify the code itself (Technically you modify code, but that’s just so that configuration is bundled in web assembly).
+
+Each project contains a `config.py` file, a Python file which provides defaults and overrides to every configurable option in that program. However, the base `config.py` is within Heatmapper’s version control system, which means that modification of it can cause clashes when attempting to update. For that reason, you should *copy* `config.py`, creating a file named `user.py`. Heatmapper will first check if `user.py` exists, and use that for configuration, only falling back to `config.py` if the former doesn’t exist. **Do not modify `config.py`** Consider the configuration provided in Pairwise:
+
+```python
+# Distance/Correlation
+"MatrixType": Config(selected="Distance", visible=True),
+```
+
+This variable is attached to the associated `input.MatrixType` which defines whether the user wants to select a Distance Matrix, or Correlation Matrix. Let’s break it down:
+* `MatrixType`, the input name, and cannot be modified as it’s explicitly used within the main program. You cannot add new configurations (Every user input that can be modified is already present in the file)
+* `Config` is from `shared.py`, and is simply a class that wraps configuration. Every configuration is an `Config` object.
+* `selected` is the only required argument of any configuration. This specifies what Heatmapper should assign as the default value when loading the application. A comment above each Config outlines what your values can be. Some configurations uses `value` instead, which is simply because some inputs “select” a value, such as the titular `ui.input_select`, whereas others simply have a value, such as `ui.input_checkbox`. The configuration already provides the correct keyword, so this has no impact on actually configuring the application so long as the original configuration keyword isn’t deleted.
+* `visible` is an optional argument that defaults to `True`. When `visible` is `True`, the associated user input in the sidebar will be visible when loading the application, and the user can make modifications to the value. When `visible` is `False`, the input will be hidden from the sidebar, and the user will be unable to change the `selected` value. This is useful where an application has no need for the option to be available (Such as only needing to display Distance Matrices) and helps declutter the sidebar and prevent user confusion. 
+* Finally, something that is not shown in any of the default configurations, is that the `Config` class takes any key-word argument and stores it, applying them directly to the Shiny input object. Therefore, if we wanted to make sure the `MatrixType`’s radio buttons are not inline, we could modify the configuration to `MatrixType = Config(default="Distance", inline=False)`. You may notice that *Heatmapper* already defines `inline=True` within Pairwise’s code, but `Config` objects will check for these conflicts, and will default to the *Configuration*. You can therefore override all of the parameters of the input, save the input type itself. Refer to Shiny’s [excellent documentation](https://shiny.posit.co/py/api/core/) if you want to make any such changes; note that you cannot change the input type itself, and some modifications may cause issues with the application (IE specifying `multiple=True` where Heatmapper does not expect multiple inputs)
