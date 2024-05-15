@@ -26,11 +26,11 @@ Many of the applications share settings in the Sidebar, which will be discussed 
 	* When *Example* is chosen, there is a input to select a specific example, alongside an *Info* hyperlink to provide information about that specific example. In a WebAssembly environment, these files are fetched from online; in a Python environment, they are fetched locally.
 	* When *Upload* is chosen, a file-upload input is provided. These dialogues filter allowed files based on supported file extensions (IE `.csv`, `.txt`, etc). If your file is not showing up, it has an incompatible extension. It is usually possible to override this, but there may be unexpected behavior.
 
-Additionally, there is also a *Download Table* button, that allows you to download the currently loaded input table as `download.csv` You may need to change the extension of this download to match the corresponding type. To download the heatmap itself, simply right-click the figure, and select “Save Image As” to download the figure as a `.png`.
+Additionally, there is also a *Download Table* button on the *Table* tab, that allows you to download the currently loaded input table as `download.csv` You may need to change the extension of this download to match the corresponding type. To download the heatmap itself, simply right-click the figure, and select “Save Image As” to download the figure as a `.png`.
 
 # Expression
 
-## Interactive
+## Heatmap
 [[assets/Expression.png]]
 *The Expression Heatmap*
 
@@ -43,14 +43,19 @@ Expression hosts numerous different settings that modifies the output visualizat
 * *Interpolation* defines the interpolation algorithm to apply to the figure. This can cause values to bleed together, which may not be wanted.  For more information, see [Here](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.imshow.html)
 * *Color Map* defines the color scheme used to visualize the data. 
 	* If the *Custom* checkbox is enabled, the drop-down input will be replaced with a variable text field. You can then select colors from a drop-down, which will populate the field. Heatmapper will use the selected colors to create a color-map, with the first color representing low values, and the last color representing high values. There is no maximum to the amount of colors used, and they will create a linear segmented color map. A minimum of two colors are needed.
-* *Number of Bins* controls the amount of distinctive bins used to create the color map. Fewer bins means fewer shades derived from the defined colors.
-* *Heatmap Features* defines what visibility features should be displayed on the main figure.
-
+	* *Number of Colors* controls the amount of distinctive bins used to create the color map. Fewer bins means fewer shades derived from the defined colors.
+* *Visibility* defines what visibility features should be displayed on the main figure.
+	* *Row Dendrogram* will toggle the dendrogram along the X axis.
+	* *Column Dendrogram* will toggle the dendrogram along the Y axis.
+	* *X Labels* will toggle the data labels along the X axis.
+	* *Y Labels* will toggle the data labels along the Y axis.
+	* *Legend* will toggle the color-bar legend.
 ## Dendrogram
 [[assets/Dendrogram.png]]
 *Row Dendrogram for Example 1 of the Expression Heatmap*
 
 The Expression Heatmap has two additional entries in the Main Tab: *Row Dendrogram* and *Column Dendrogram*. These display the respective dendrogram’s that are affixed to the main figure’s axis.
+* *Names*, *Clustering Method*, *Distance Method*, and *Text Size* are all the same as the ones described in the *Heatmap* Tab.
 * *Dendrogram Orientation* defines the orientation of figure. 
 
 # Pairwise
@@ -62,12 +67,16 @@ Pairwise has numerous toggle settings, some of which only apply to certain input
 	* If *Distance* is selected, there is an input to provide the *Distance Method* used to calculate the distances between values. See [Here](https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.distance.pdist.html)
 	* If *Correlation* is selected, there is an input to provide the *Correlation Method* used to calculate the correlation between values. See [Here](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.corr.html)
 * *Text Size* defines the size of the text on the axis of the heatmap.
-*  *Interpolation* defines the interpolation algorithm to apply to the figure. This can cause values to bleed together, which may not be wanted.  For more information, see [Here](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.imshow.html)
 *  *Color Map* defines the color scheme used to visualize the data. 
 	* If the *Custom* checkbox is enabled, the drop-down input will be replaced with a variable text field. You can then select colors from a drop-down, which will populate the field. Heatmapper will use the selected colors to create a color-map, with the first color representing low values, and the last color representing high values. There is no maximum to the amount of colors used, and they will create a linear segmented color map. A minimum of two colors are needed.
-* *Number of Bins* controls the amount of distinctive bins used to create the color map. Fewer bins means fewer shades derived from the defined colors.
+	* *Number of Colors* controls the amount of distinctive bins used to create the color map. Fewer bins means fewer shades derived from the defined colors.
+* *Distance Method* defines the method used to calculate distance between data points.
+*  *Interpolation* defines the interpolation algorithm to apply to the figure. This can cause values to bleed together, which may not be wanted.  For more information, see [Here](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.imshow.html)
 * *Heatmap Features* defines what visibility features should be displayed on the main figure.
+	* *X Labels* will toggle the data labels along the X axis.
+	* *Y Labels* will toggle the data labels along the Y axis.
 	* The *Data Labels* feature displays the associated value for *each point* on the Heatmap. For large data files, this can be a taxing operation, and likely ineligible to read. 
+	* *Legend* will toggle the color-bar legend.
 * *PDB Chain* is used only when the input file is a PDB file, and defines which Chain within the file should be displayed. See [Here](https://biopython.org/docs/1.75/api/Bio.PDB.PDBParser.html?highlight=get_structure#Bio.PDB.PDBParser.PDBParser.get_structure)
 * *K-Mer Length* is used only when then input file is a FASTA file, and defines K.  See [Here](https://github.com/WishartLab/heatmapper2/blob/21c0439d13c3a02f41db66572ab3cba2226eccd3/pairwise/src/app.py#L45)
 # Image
@@ -79,10 +88,11 @@ Image only has a single mode of visualization, so the follow settings apply univ
 * *Heatmap Opacity* defines the opacity of the heatmap overlain on the underlying image. Lower values make the background image more visible.
 * *Color Map* defines the color scheme used to visualize the data.
 * *Contour Algorithm* defines the algorithm used to generate the contours of the heatmap. See [Here](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.contourf.html)
-* *Spline Interpolation* defines the method that takes the original data of $X \times Y$ and converts it into a square with shape defined by the *Smoothing Input*. See [Here](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.interp2d.html)
 * *Number of Levels* defines the number of contour levels generated. Higher numbers create more refined contours.
-* *Smoothing* defines a value to which input is interpolated, in order to add more detail in the absence of data in the input. Heatmapper interpolates input data to reach the size defined by this variable, which helps with visualization. 
 * *Heatmap Features* defines what visibility features should be displayed on the main figure.
+	* *X Labels* will toggle the data labels along the X axis.
+	* *Y Labels* will toggle the data labels along the Y axis.
+	* *Legend* will toggle the color-bar legend.
 # Geomap
 [[assets/Geomap.png]]
 *The Geomap Heatmap*
@@ -92,26 +102,34 @@ Geomap has two modes of visualization, static or temporal, with some changes bet
 * *Temporal Choropleth* defines whether the input should be interpreted as data over time, which can be navigated with a time slider embedded into the map. The input semantics of Temporal Choropleths can differ from regular choropleths, consult [Format](https://github.com/WishartLab/heatmapper2/wiki/Format) for details
 * *Key* specifies the column name Heatmapper will use to determine names, associated with values with the `.geojson`. These values must match; the *GeoJSON* tab on the Main Tab provides a immutable table of the names within the latter, which can be used to modify the values in input via the *Table* tab.
 * *Value* specifies which column has the data that should be plotted. If *Temporal Choropleth* is specified, and the data does not have an associated Temporal column, this value is disregarded.
+* *GeoJSON Key* defines the property within the GeoJSON file that should be mapped to the names in the data. If the GeoJSON property and Key Column don’t match, then Heatmapper will be unable to assign values to territory.
 * *Map Type* determines the underlying map type. OpenStreetMap is map used in the original Heatmapper, where CartoDB is a more modern,  grayscale map type.
 * *Color Map* defines the color scheme used to visualize the data.
 * *Heatmap Opacity* defines the opacity of the heatmap overlain on the underlying image. Lower values make the background image more visible.
 * *Number of Colors* defines how many colors should be used in the Heatmap. In essence, this controls the number of bins that data is put into.
-* *Range of Interest* defines a minimum and maximum bound to which data in the input will be disregarded if it falls below or above respectively. Note that for Temporal Choropleth’s, these values are applied universally, even if these is a unique column for time stamp.
-* *Download Heatmap* will generate an HTML version of the map that can be locally downloaded. 
+* *Range of Interest* defines a minimum and maximum bound to which data in the input will be disregarded if it falls below or above respectively. Note that for Temporal Choropleth’s, these values are applied universally, even if there is a unique column for time stamp.
+	* The *ROI (Lower/Upper)* Checkbox will toggle whether the Range is actually applied, allowing you to make modifications before updating the map
+	* The *Remove/Round* radio buttons define the mode of value culling. In *Remove* mode, values that fall outside the defined range are removed from the data, whereas in *Round* mode values that fall outside the defined range are brought to the maximum or minimum value.
+	* The twin numerical input define the lower and upper bound respectively.
+* *Download* will generate an HTML version of the map that can be locally downloaded. 
 # Geocoordinate
 [[assets/Geocoordinate.png]]
 *The Geocoordinate Heatmap*
 
 Geocoordinate, like Geomap, has both a static and temporal visualization, which changes the functionality and what some settings do:
-* *Temporal Heatmap* will treat input as values over time. The map will have a player that allows for time to visualized like a video, where controls for rewinding, stopping, playing, and setting FPS can be defined. There are some difference in file format between normal Geocoordinate input, and temporal geocoordinate input outlined in [Format](https://github.com/WishartLab/heatmapper2/wiki/Format).
-* *Uniform Values* determines whether Geocoordinate will use an associated Value column for each data-point, or will assign a uniform value to all data-points. This can be useful is Geocoordinate is incorrectly assigning a column to value data-points, or where no value column exists. If Geocoordinate cannot determine a value column, it will force-enable this option.
-* *Scale Intensity with Zoom* will switch the rendering method from a dynamic method where intensity changes based on zoom level, to a static image raster placed atop the map. Temporal heatmaps are unaffected. 
+* *Features* contains options that modify Geocoordinate’s behavior: 
+	* *Temporal* will treat input as values over time. The map will have a player that allows for time to be visualized like a video, where controls for rewinding, stopping, playing, and setting FPS can be defined. There are some difference in file format between normal Geocoordinate input, and temporal geocoordinate input outlined in [Format](https://github.com/WishartLab/heatmapper2/wiki/Format).
+	* *Uniform* determines whether Geocoordinate will use an associated Value column for each data-point, or will assign a uniform value to all data-points. This can be useful is Geocoordinate is incorrectly assigning a column to value data-points, or where no value column exists.
+	* *Scaled* will switch the rendering method from a dynamic method where intensity changes based on zoom level, to a static image raster placed atop the map. Temporal heatmaps are unaffected. 
 * *Value Column* specifies which column in the input data has the associated values for each longitude, latitude pair. 
 * *Map Type* determines the underlying map type. OpenStreetMap is map used in the original Heatmapper, where CartoDB is a more modern,  grayscale map type.
 * *Heatmap Opacity* defines the opacity of the heatmap overlain on the underlying image. Lower values make the background image more visible.
 * *Size of Points* defines how large each point on the map are visualized. 
 * *Blurring* defines how much points within a similar location bleed into one another. This can make the heatmap appear more homogeneous, rather than being made up of individual points. 
-* *Range of Interest* defines a minimum and maximum bound to which data in the input will be disregarded if it falls below or above respectively. Note that for Temporal Heatmap’s, these values are applied universally, even if these is a unique column for time stamp.
+* *Range of Interest* defines a minimum and maximum bound to which data in the input will be disregarded if it falls below or above respectively. Note that for Temporal Choropleth’s, these values are applied universally, even if there is a unique column for time stamp.
+	* The *ROI (Lower/Upper)* Checkbox will toggle whether the Range is actually applied, allowing you to make modifications before updating the map
+	* The *Remove/Round* radio buttons define the mode of value culling. In *Remove* mode, values that fall outside the defined range are removed from the data, whereas in *Round* mode values that fall outside the defined range are brought to the maximum or minimum value.
+	* The twin numerical input define the lower and upper bound respectively.
 * *Download Heatmap* will generate an HTML version of the map that can be locally downloaded. 
 # 3D
 [[assets/3D.png]]
@@ -123,6 +141,10 @@ Geocoordinate, like Geomap, has both a static and temporal visualization, which 
 * *Color Map* defines the color scheme used to visualize the data, only applicable to table input
 * *Style* dictates how to render the model. 
 * *Heatmap Features* defines optional features that can modify the appearance of the model.
+	* *Edges* will toggle rendering visible edges to each triangle face, making them more distinct
+	* *Lighting* toggles whether lighting is applied to the model; this can darken/lighten values for a smooth map, but will hurt accuracy of colors
+	* *Interpolation* applies interpolation of triangles.
+	* *Smoothing Shading* applies shading to the model, but *Lightning* needs to be toggled first.
 
 # Spatial
 
@@ -132,11 +154,11 @@ As mentioned in the *Table* section, Spatial’s data cannot be directly modifie
 * *Observations* are values from the counts file.
 * *Variable* are values that are calculated by Spatial for the various statistics it can output.
 
-## Interactive
+## Heatmap
 [[assets/Spatial.png]]
 *The Spatial Heatmapper*
 
-Spatial has numerous different visualizations, with a wealth of functionality for each type. The *Interactive Tab* contains the most settings:
+Spatial has numerous different visualizations, with a wealth of functionality for each type. The *Heatmap Tab* contains the most settings:
 * *Static* is the statistic to be calculated. Options include:
 	* Moran’s I auto-correlation: See [Here](https://en.wikipedia.org/wiki/Moran%27s_I)
 	* Geary’s C auto-correlation: “A measure of spatial auto-correlation that attempts to determine if observations of the same variable are spatially autocorrelated globally". See [Here](https://en.wikipedia.org/wiki/Geary%27s_C)
@@ -150,7 +172,9 @@ Spatial has numerous different visualizations, with a wealth of functionality fo
 * *Columns* define how many keys are plotted horizontally before a new row is plotted below. 
 * *Spacing* defines the amount of space between plots, in case screen size / column size puts them too close together.
 * *Heatmap Features* defines optional features that can modify the appearance of the heatmap.
-	* Due to quirk between Shiny and Squidpy, the *Legend* cannot be rendered unless more than one annotation key is specified.
+	* *Image* toggles the visibility of the underlying image
+	* *Legend* toggles the visibility of the color-bar legend. Due to quirk between Shiny and Squidpy, the *Legend* cannot be rendered unless more than one annotation key is specified.
+	* *Frame* toggles a frame around each plot.
 
 ## Centrality Scores
 [[assets/Centrality.png]]
@@ -180,6 +204,8 @@ Ripley’s have two settings to determine which function is used, and the metric
 
 Co-Occurrence has two different forms of visualization:
 * *Graph Type* defines whether to visualize co-occurrence in a scatter plot, or in a line plot.
-	* If *Line* is selected, the *Cluster* will need to be defined.
+	* *Scatter* will render all clusters in a scatter plot
+	* *Line* will render a single cluster in comparison to the others.
+* *Cluster*, only available if *Graph Type* is set to *Line* specifies which Cluster should be used for the line plot.
 * *Distance Interval* defines the interval at which co-occurrence is computed. See [Here](https://squidpy.readthedocs.io/en/stable/api/squidpy.gr.co_occurrence.html)
 * *Splits* defines the number of splits in which to divide spatial coordinates. Leaving it at $0$ will tell Heatmapper to automatically choose a sensible value. See [Here](https://squidpy.readthedocs.io/en/stable/api/squidpy.gr.co_occurrence.html)

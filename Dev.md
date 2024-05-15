@@ -77,7 +77,7 @@ When creating a new Application, there’s a few things to note:
 	3. A UI element to update, such as `NameColumn`
 ### Rebasing
 
-When changes are made within the code-base, they are not reflected in the WebAssembly site, which can cause incongruity when pushed to GitHub. From a particular application, run `shinylive export src site` to update it. Alternatively, run the `rebase.sh` script at the root of the repository to perform this action across all applications. 
+When changes are made within the code-base, they are not reflected in the WebAssembly site, which can cause incongruity when pushed to GitHub. Run the `rebase.sh` script at the root of the repository to perform this action across all applications.
 
 ## Configuration
 Heatmapper is designed to be easily deployed for different purposes, and to this effect most of the interface can be modified without having to modify the code itself (Technically you modify code, but that’s just so that configuration is bundled in web assembly).
