@@ -26,7 +26,12 @@ Many of the applications share settings in the Sidebar, which will be discussed 
 	* When *Example* is chosen, there is a input to select a specific example, alongside an *Info* hyperlink to provide information about that specific example. In a WebAssembly environment, these files are fetched from online; in a Python environment, they are fetched locally.
 	* When *Upload* is chosen, a file-upload input is provided. These dialogues filter allowed files based on supported file extensions (IE `.csv`, `.txt`, etc). If your file is not showing up, it has an incompatible extension. It is usually possible to override this, but there may be unexpected behavior.
 
-Additionally, there is also a *Download Table* button on the *Table* tab, that allows you to download the currently loaded input table as `download.csv` You may need to change the extension of this download to match the corresponding type. To download the heatmap itself, simply right-click the figure, and select “Save Image As” to download the figure as a `.png`.
+Additionally, there is also a *Download Table* button on the *Table* tab, that allows you to download the currently loaded input table as `download.csv` You may need to change the extension of this download to match the corresponding type.
+
+For MatPlotLib based applications (Pairwise, Expression, and Image), you have additional heatmap settings:
+* *Size*  defines the size of the heatmap on your screen. Setting higher values may require you to horizontally scroll to see the entire thing.
+* *DPI* defines the resolution of the heatmap. Higher values are sharper, but take more time to compute (At least for the initial computation before caching). If you increase the size of the plot, you may want to increase the DPI as well in order to maintain visual sharpness. Additionally, ***DPI affects the downloaded plot***
+* *Download* will download the plot as a `.png`. You can additionally right click the plot itself. You’re DPI selection will apply to the resultant image.
 
 # Expression
 
