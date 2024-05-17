@@ -79,7 +79,7 @@ When creating a new Application, there’s a few things to note:
 
 When changes are made within the code-base, they are not reflected in the WebAssembly site, which can cause incongruity when pushed to GitHub. Run the `rebase.sh` script at the root of the repository to perform this action across all applications.
 
-## Configuration
+### Configuration
 Heatmapper is designed to be easily deployed for different purposes, and to this effect most of the interface can be modified without having to modify the code itself (Technically you modify code, but that’s just so that configuration is bundled in web assembly).
 
 Each project contains a `config.py` file, a Python file which provides defaults and overrides to every configurable option in that program. However, the base `config.py` is within Heatmapper’s version control system, which means that modification of it can cause clashes when attempting to update. For that reason, you should *copy* `config.py`, creating a file named `user.py`. Heatmapper will first check if `user.py` exists, and use that for configuration, only falling back to `config.py` if the former doesn’t exist. **Do not modify `config.py`** Consider the configuration provided in Pairwise:
@@ -103,5 +103,97 @@ Heatmapper has some configurations that do not have an associated value. There a
 	2. When `visible=False`, the `selected` value is constant and unchanging. Even if the column doesn’t exist in the input data, Heatmapper will use it; this means that you need to be very careful with what you select for a default value, and what input you provide to the application, as if the column name doesn’t exist, Heatmapper will not rectify the incongruity and will simply fail to render. 
 	
 Column Filter is an important facet of Heatmapper’s design, so it’s recommended not to touch the dynamic inputs, especially disabling their visibility, as it encumbers the application to hard-coded values that are antithesis to its design. However, if your use-case requires very specific file formats, where the column names are known and will not change, disabling the Filtering can reduce user confusion.
+### Working with Configuration
+If you’re working within the code-base, you may wonder how to actually work with Configuration values. In essence, they’re just wrappers on Shiny’s input values (If the input UI’s aren’t visible, that’s literally *all* they are).  They can’t be used as reactive decorators, but with caching you shouldn’t need to use reactive decorators in the first place. 
 
+Configuration variables are *optional*. You can use regular Shiny input’s just as well as you can use configuration values, but while you don’t need to use the former to use the latter, the reverse is not true. To create a Configuration value, there are three steps:
+1. Define the `Config` class within the `config.py` file. See the above *Configuration* section on its structure. 
+2. Wrap the `ui.input` value in the `app_ui` with the Configuration’s `UI` members. For example, if you have a config `"MatrixType": Config()`, you’ll want to take the Shiny input with `id="MatrixType` within the `app_ui`, and change it to: `config.MatrixType.UI(ui.input, id="MatrixType", ...)` Some things to note:
+	1. The `ui.input` object does not take the keyword arguments, don’t do `ui.input(id="MatrixType", ...))`
+	2. You must exclusively use keyword arguments, and they’ll be passed to the `ui.input` object
+3. Replace uses of `input.X()` with `config.X()`. Don’t use them in reactive decorators.
 
+### Caching
+Heatmapper employs two types of Caching, Web Resource Caching and Computation Caching:
+
+#### Web Resource Caching
+Web Resource Caching should *always* be utilized, and if you fetch information using the `DataCache` it will be done automatically. You’ll need to use the `FileSelection` function within your `app_ui`. If you need to fetch more than just a single example, you can fetch any arbitrary content using the Cache. Consider an example from Geomap. Firstly, you need to define a reactive variable, and an updater function:
+
+```python
+JSON = reactive.value(None)
+
+#...
+
+@reactive.effect
+@reactive.event(input.JSONUpload, input.JSONSelection, input.JSONFile)
+async def UpdateGeoJSON(): JSON.set(await DataCache.Load(
+		input,
+		source_file=input.JSONUpload(),
+		example_file=input.JSONSelection(),
+		source=URL,
+		input_switch=input.JSONFile(),
+		default=None
+	))
+
+# ...
+json = JSON()
+```
+
+Some things to note:
+1. Use a reactive variable. constantly querying the Cache is wasteful and inefficient.
+2. Ensure you have reactive decorators. This is one of the only functions in Heatmapper that you should have decorators, as this will cause the reactive variable to be modified, and will trigger all functions that rely on it.
+3. Make it asynchronous; as with decorators, this will be the only function where you should do this, and you should only let the server call this function. When you need the value, call the variable: `json = JSON()`.
+4. You cannot use configuration values for the reactive values. You need to use regular Shiny input values.
+5. Note the arguments to the Cache:
+	1. `source_file` is a Shiny `ui.input_file`. Shiny and Heatmapper handle taking user input and parsing it.
+	2. `example_file` dictates the name of the example file. You have two formats in this regard.
+		1. A file name relative to the `source` variable. By default, this points to your example directory, so if you have a file stored in `example_input/my_test`, `input.JSONUpload()` can simply be `my_test`.
+		2. A URL. If the `source_file` starts with `https://`, `source` will be completely ignored and the `source_file` be fetched directly. Look at Geomap’s example files to see how one of the examples are fetched from outside the normal place, simply by using a URL.
+	3. `source` Defines where `example_file` will be located. Usually, this the `example_input` folder for the application, but you can set it wherever you want. For this example, the URL points to `data` within the Geomap folder. **Importantly**, this source has to be **local** when running as a server, or **remote** when running as WebAssembly. You’ll need to use the `Pyodide` variable in shared to know what more Heatmapper is running in; for Geomap, it sets the URL to `../data` in server mode and a link to GitHub otherwise. ***Heatmapper expects example files to be located on disk when not running under Pyodide***.
+	4. `input_switch` defines the input that defines whether we’re expecting an example file, or a user-uploaded file. If it’s equal to `"Upload"`, it’ll be looking at `source_file`, otherwise it looks at `example_file`.
+	5. `default` defines what to return if there’s nothing to return. This defaults to a DataFrame, but you may want to change it so whatever type you expect to return, otherwise you might get unexpected objects when there is nothing to return.
+
+#### Computation Caching
+Heatmapper also supports arbitrary computation caching, although you’ll need to go out of your way to use it. In essence, you’ll be using three functions in your Cache object: `In()`, `Get()`, and `Store()`. Firstly, you’ll need to make a list of inputs that this computation uses. That way, changes to inputs will ensure that an invalid cached object isn’t return. Heatmapper makes no effort to ensure all your inputs are accounted for. Consider the Imaging Caching used by Pairwise, Expression, and Image. Firstly, at the start of each `Heatmap` call, it creates a list of inputs:
+
+```python
+		inputs = [
+			input.File() if input.SourceFile() == "Upload" else input.Example(),
+			input.Image(),
+			config.ColorMap(),
+			config.Opacity(),
+			config.Algorithm(),
+			config.Levels(),
+			config.Features(),
+			config.TextSize(),
+			config.DPI(),
+		]
+```
+Notice that we take the value of these (IE it’s a list of strings, not a list of reactive objects), and that we can be conditional about what values truly make up the hash (We don’t need both `File` and `Example`, we just need whatever is selected). Then, we use the first function, `In()`:
+
+```python
+if not DataCache.In(inputs):
+	# ...
+```
+
+It’s recommended to check the absence of the object in the Cache, compute it and place it in the cache, and then return it so that both branches in the condition have the same return statement.  In the case that the object isn’t in the Cache, the application will do the regular computation to create the output, and then stores it in the Cache:
+
+```python
+b = BytesIO()
+fig.savefig(b, format="png", dpi=config.DPI())
+b.seek(0)
+DataCache.Store(b.read(), inputs)
+```
+
+Note that we cannot store MatPlotLib plots directly, we save it as an image, and store the image’s bytes within the Cache, associating it with the inputs used to make it. Finally, we return the object within the Cache:
+
+```python
+b = DataCache.Get(inputs)
+with NamedTemporaryFile(delete=False, suffix=".png") as temp:
+	temp.write(b)
+	temp.close()
+	img: types.ImgData = {"src": temp.name, "height": f"{config.Size()}vh"}
+	return img
+```
+
+The Temporary File shenanigans aren’t important, what is important is that we use `Get()` to retrieve that binary stream, and then return it appropriately. 
