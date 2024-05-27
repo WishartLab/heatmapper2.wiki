@@ -26,6 +26,8 @@ Many of the applications share settings in the Sidebar, which will be discussed 
 	* When *Example* is chosen, there is a input to select a specific example, alongside an *Info* hyperlink to provide information about that specific example. In a WebAssembly environment, these files are fetched from online; in a Python environment, they are fetched locally.
 	* When *Upload* is chosen, a file-upload input is provided. These dialogues filter allowed files based on supported file extensions (IE `.csv`, `.txt`, etc). If your file is not showing up, it has an incompatible extension. It is usually possible to override this, but there may be unexpected behavior.
 
+Most applications also support an Explicit Update toggle. In these applications, there are two ways of updating the rendered heatmap: dynamic or *Auto Update*, and manual or *Update*. The update button sits underneath the file selection inputs mentioned above; by default, it is set as *Auto Update*, which means that any changes to the options in the sidebar will automatically update the heatmap visualization. This can be convenient, and thus is the default, but for computationally expensive updates, it can be undesirable for the heatmap to update on each change, especially when multiple modifications are needed. Toggling the input slider within the button will toggle to regular *Update*. In this mode, the heatmap will not be updated until you explicitly hit the update function; clicking the button while in *Auto Update* mode will have no effect.
+
 Additionally, there is also a *Download Table* button on the *Table* tab, that allows you to download the currently loaded input table as `download.csv` You may need to change the extension of this download to match the corresponding type.
 
 For MatPlotLib based applications (Pairwise, Expression, and Image), you have additional heatmap settings:
@@ -140,7 +142,33 @@ Geocoordinate, like Geomap, has both a static and temporal visualization, which 
 [[assets/3D.png]]
 *The 3D Heatmapper*
 
-3D has two modes of operation, one when working with a table of values, and another with textures.
+3D has three modes of operations based on the provided input, with different configuration for each, which can be classified into two main categories: Protein and Objects. Because these modes are so different, the sidebar will not be populated until a input file or example is provided.
+
+## Protein Models
+[[assets/3D.png]]
+
+The 3D Protein Model Viewer is accessible by providing a PDB File to the application. There are many options to customize the behavior and visualization, but some settings are only applicable to certain *Styles*; unless otherwise specified, a setting will apply to all styles.
+
+* *Heatmap Opacity* defines the opacity of the Heatmap, only applicable to table input. 
+* *Styles* defines the rendering style of the model.
+* Color Scheme defines the coloring of the model. The default option, *spectrum*, applies a reversed gradient based on residue number. See [here](https://3dmol.org/doc/global.html#builtinColorSchemes) for a detailed explanation of the other color schemes. 
+* *Cartoon Style* only applies when *Style* is specified as *Cartoon* and further customized the visual style.
+* *Strand Thickness* only applies to the *Cartoon Style*, and specifies the cartoon strand thickness.
+* *Strand Width* only applies to the *Cartoon Style*, and specifies the cartoon strand width.
+* *Radius* applies to *Stick*, *Sphere*, and *Cross* Styles, and specifies the fixed radius of spheres.
+* *Scale* applies to *Stick*, *Sphere*, and *Cross* Styles, and specifies a scalar to modify the VDW radius. 
+* *Viewer Size* specifies the width and height of the viewer frame within the application.
+* *PDB Features* defines various boolean features of the model:
+	* *Dashed Bonds* applies to the *Stick Style*, and specifies whether to draw bonds as dashed bonds.
+	* *Show Non-Bonded* applies to the *Stick Style*, and specifies whether to display non-bonded atoms as spheres.
+	* *Single Bonds* applied to the *Stick Style*, and specifies whether to draw bonds as single bonds.
+	* *Tubes* applies to the *Cartoon Style*, and specifies whether to display alpha helices as simple cylinders.
+
+## Object Models
+[[assets/Object.png]]
+
+The Object Model Viewer is accessible by providing an Object file, or *.obj* file. This displays a 3D interactive model of the provided model, to which either a texture file can be placed on the object, or a table of values. The following settings *only* apply to the latter case, as there is no customization if a texture is provided.
+
 * *Heatmap Opacity* defines the opacity of the Heatmap, only applicable to table input.
 * *Number of Colors* defines how many colors are used in the Heatmap, essentially defining the number of bins, only applicable to table input. 
 * *Color Map* defines the color scheme used to visualize the data, only applicable to table input

@@ -69,16 +69,16 @@ source [path_to_venv]/bin/activate
 
 To exit from the virtual environment, simply run `deactivate`. From here, we can now setup the required dependencies for Heatmapper. Each application has slightly different dependencies, so you can decide what needs to be installed depending on your use-case. The *Common* row contains dependencies across all the applications:
 
-| Setup         | Dependencies                                                                          |
-| ------------- | ------------------------------------------------------------------------------------- |
-| Common        | `pip install shiny shinylive matplotlib scipy pandas`                                 |
-| Expression    | -                                                                                     |
-| Pairwise      | `pip install biopython`                                                               |
-| Image         | -                                                                                     |
-| Geomap        | `pip install folium branca certifi xyzservices`                                       |
-| Geocoordinate | `pip install folium branca certifi xyzservices scipy`                                 |
-| 3D            | `pip install pyvista trame vtk trame-vtk meshio pywebview trame-vuetify nest_asyncio` |
-| Spatial       | `pip install squidpy anndata scanpy scikit-misc`                                      |
+| Setup         | Dependencies                                                                                  |
+| ------------- | --------------------------------------------------------------------------------------------- |
+| Common        | `pip install shiny shinylive matplotlib scipy pandas`                                         |
+| Expression    | -                                                                                             |
+| Pairwise      | `pip install biopython`                                                                       |
+| Image         | -                                                                                             |
+| Geomap        | `pip install folium branca certifi xyzservices`                                               |
+| Geocoordinate | `pip install folium branca certifi xyzservices scipy`                                         |
+| 3D            | `pip install pyvista trame vtk trame-vtk meshio pywebview trame-vuetify nest_asyncio py3Dmol` |
+| Spatial       | `pip install squidpy anndata scanpy scikit-misc`                                              |
 
 Next, you’ll need to download Heatmapper from GitHub. You can either download it from https://github.com/WishartLab/heatmapper2, clicking on the *Code* button, and then *Download ZIP*, or through `git`:
 
