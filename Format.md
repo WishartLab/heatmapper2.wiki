@@ -73,13 +73,15 @@ Geocoordinate takes a single *Table File* as input. Like Geomap, the formatting 
 
 # 3D
 
-3D takes in two types of input, a model, and data.
+3D takes in two types of input, Objects, and PDBs
 
-For models, Heatmapper uses `PyVista.read` to load `.obj` files. Being a standard file format, any file with the extension should work in Heatmapper.
+For Objects, a Model and Data source are needed:
+* For models, Heatmapper uses `PyVista.read` to load `.obj` files. Being a standard file format, any file with the extension should work in Heatmapper.
+* For data, there are two different types:
+	* A *Table File*, where a *Value* column provides an explicit value for each face of the model. If a *Name* column is provided, it must be the numerical value of the face, otherwise the values will be applied linearly. See [here](https://github.com/WishartLab/heatmapper2/raw/a96da6aa6a3a86878782be2d983237c61a9a4dad/3d/example_input/example1.csv) for an example.
+	* A texture, to which `.png` and `.jpg` are supported.  They will applied uniformly to the model.
 
-For data, there are two different types:
-* A *Table File*, where a *Value* column provides an explicit value for each face of the model. If a *Name* column is provided, it must be the numerical value of the face, otherwise the values will be applied linearly. See [here](https://github.com/WishartLab/heatmapper2/raw/a96da6aa6a3a86878782be2d983237c61a9a4dad/3d/example_input/example1.csv) for an example.
-* A texture, to which `.png` and `.jpg` are supported.  They will applied uniformly to the model.
+For PDB’s, any `.pdb` file will work. See [here](https://raw.githubusercontent.com/WishartLab/heatmapper2/main/3d/example_input/4K8X.pdb) For any example. Alternatively, PDB ID can be entered in the *ID* section of the File Upload inputs. There, Heatmapper will fetch the PDB online. Files are fetched from https://rcsb.org/
 
 # Spatial
 
