@@ -233,6 +233,12 @@ As mentioned in the *Table* section, Spatial’s data cannot be directly modifie
 * *Observations* are values from the counts file.
 * *Variable* are values that are calculated by Spatial for the various statistics it can output.
 
+There are three kinds of input that Spatial can take, classified into two categories:
+1. Raw files, such as the output of Space Ranger or NanoString. Multiple files will be needed.
+2. Processed files, specifically the `.h5ad` files that are provided when downloading from Spatial. Only a single file will be needed. 
+
+The Upload Type input directly underneath the file selection dialog specifies which format has been uploaded; all of the example files are in Visium format.
+
 ## Heatmap
 [[assets/Spatial.png]]
 *The Spatial Heatmapper*
