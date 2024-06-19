@@ -24,17 +24,17 @@ Heatmapper will automatically determine if your system can run WebAssembly, and 
 
 If your system lacks the capabilities to run Heatmapper in WebAssembly, or the application doesn’t support running within that environment, there is also an instance of Heatmapper hosted as a typical server-side application; this setup is identical to how the old Heatmapper was deployed. This is a compatibility version, so it’s recommended to use the WebAssembly version unless you either lack the minimum requirements, or do not have the system resources to run the application client-side.
 
-Heatmapper is hosted [Here](http://http://35.208.86.138/), and you can access each heatmap application with the following table:
+Heatmapper is hosted [Here](http://http://heatmapper2.ca/), and you can access each heatmap application with the following table:
 
-| Heatmap       | Works in WebAssembly? | URL                       |
-| ------------- | --------------------- | ------------------------- |
-| Expression    | Yes                   | http://35.208.86.138:8000 |
-| Pairwise      | Yes                   | http://35.208.86.138:8001 |
-| Image         | Yes                   | http://35.208.86.138:8002 |
-| Geomap        | Yes                   | http://35.208.86.138:8003 |
-| Geocoordinate | Yes                   | http://35.208.86.138:8004 |
-| 3D            | No                    | http://35.208.86.138:8005 |
-| Spatial       | No                    | http://35.208.86.138:8006 |
+| Heatmap       | Works in WebAssembly? | URL                        |
+| ------------- | --------------------- | -------------------------- |
+| Expression    | Yes                   | http://heatmapper2.ca:8000 |
+| Pairwise      | Yes                   | http://heatmapper2.ca:8001 |
+| Image         | Yes                   | http://heatmapper2.ca:8002  |
+| Geomap        | Yes                   | http://heatmapper2.ca:8003  |
+| Geocoordinate | Yes                   | http://heatmapper2.ca:8004  |
+| 3D            | No                    | http://heatmapper2.ca:8005  |
+| Spatial       | No                    | http://heatmapper2.ca:8006  |
 
 As with WebAssembly, there are both advantages and disadvantages of this approach. Some advantages include:
 1. Computation is off-loaded to the server. This means the connecting computer does not need to process any data, so the server can be faster so long as its not congested. Additionally, there is no wait-time when connecting to the site besides network latency.
