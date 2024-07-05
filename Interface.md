@@ -37,6 +37,17 @@ For MatPlotLib based applications (Pairwise, Expression, Image, and Spatial), yo
 * *DPI* defines the resolution of the heatmap. Higher values are sharper, but take more time to compute (At least for the initial computation before caching). If you increase the size of the plot, you may want to increase the DPI as well in order to maintain visual sharpness. Additionally, ***DPI affects the downloaded plot***
 * *Download* will download the plot as a `.png`. You can additionally right click the plot itself. You’re DPI selection will apply to the resultant image.
 
+### 3D Rendering
+For all aforementioned Heatmap types, except for Spatial, there is additional support for a 3D renderer, which seamlessly toggles based on the *Elevation* parameter exposed in the sidebar. While *Elevation* is at the default value of 90 (IE top-down) the 2D renderer is used, and all 3D settings described below are hidden:
+* *Elevation* controls whether the plot is done as a 2D, or 3D render. When at *90*, the plots are displayed in the standard 2D render. When at any other value, it controls the elevation angle that the camera in the 3D render is placed at in respect to the model. 
+* *Rotation* controls the angle of rotation around the model. 
+* *Zoom* controls the zoom level of the camera for Pairwise and Expression
+* *Inter* controls interpolation for Pairwise and Expression. It specifies a multiplier, a value of 2 will interpolate the data from an NxM to a 2Nx2M, effectively quadrupling the resolution of each data point by interpolating it into 4. 
+* *Scaling* controls whether Pairwise and Expression will scale all values by its minimum value—ensuring that values are above 0 and thus do not extend *below* the X-Y plane. 
+* *Opacity* controls the opacity of the bars.
+* *Slices*, used in Image, determine whether 2D projections should be drawn on the XY, XZ, and YZ planes.
+* *Height*, used in Pairwise, can specify whether to use another metric for height values, independent of the coloring.
+
 # Expression
 
 ## Heatmap
@@ -92,6 +103,7 @@ Pairwise has numerous toggle settings, some of which only apply to certain input
 ## Features
 * *X Labels* will toggle the data labels along the X axis.
 * *Y Labels* will toggle the data labels along the Y axis.
+* *Z Labels* will toggle the data labels along the Z axis if rendering as a 3D model.
 * The *Data Labels* feature displays the associated value for *each point* on the Heatmap. For large data files, this can be a taxing operation, and likely ineligible to read. 
 * *Legend* will toggle the color-bar legend.
 # Image
@@ -105,9 +117,13 @@ Image only has a single mode of visualization, so the follow settings apply univ
 * *Contour* defines the algorithm used to generate the contours of the heatmap. See [Here](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.contourf.html)
 * *Levels* defines the number of contour levels generated. Higher numbers create more refined contours.
 * *Opacity* defines the opacity of the heatmap overlain on the underlying image. Lower values make the background image more visible.
+
+## Image Settings
+* *Quality* defines the multiplier to downscale the image, improving rendering speed
 ## Features
 * *X Labels* will toggle the data labels along the X axis.
 * *Y Labels* will toggle the data labels along the Y axis.
+* *Z Labels* will toggle the data labels along the Z axis if rendering as a 3D model.
 * *Legend* will toggle the color-bar legend.
 # Geomap
 [[assets/Geomap.png]]
@@ -150,7 +166,7 @@ Geocoordinate, like Geomap, has both a static and temporal visualization, which 
 * *Value* specifies which column in the input data has the associated values for each longitude, latitude pair.  If *Uniform* is selected, each data point will be given a uniform value, rather than using values from a column.
 
 ## Heatmap
-* *Rendering* defines the rendering mode when *Scaled* is disabled in the *Features* menu. In *Raster* mode, the data is drawn as an image, and then plotted to the map, whereas in *Vector* mode, each data point is drawn as an individual circle directly to the map. *Raster* is faster, but less accurate, whereas *Vector* is more precise, but can be slower and there can be overlapping artifacts at high zoom. *Rendering* does not apply to temporal heatmaps.
+* *Render* defines the rendering mode when *Scaled* is disabled in the *Features* menu. In *Raster* mode, the data is drawn as an image, and then plotted to the map, whereas in *Vector* mode, each data point is drawn as an individual circle directly to the map. *Raster* is faster, but less accurate, whereas *Vector* is more precise, but can be slower and there can be overlapping artifacts at high zoom. *Render* does not apply to temporal heatmaps. *Raster* has two modes, a Scale and Non-Scale mode; in Scaled, the intensity of values are increased proportionally to the zoom of the  map.
 * *Map* determines the underlying map type. OpenStreetMap is map used in the original Heatmapper, where CartoDB is a more modern,  grayscale map type.
 * *Size* defines how large each point on the map are visualized. This value fluctuates between Temporal/Static and Scaled/Non-Scaled heatmaps.
 * *Opacity* defines the opacity of the heatmap overlain on the underlying image. Lower values make the background image more visible.
@@ -164,7 +180,6 @@ Geocoordinate, like Geomap, has both a static and temporal visualization, which 
 * The twin numerical input define the lower and upper bound respectively.
 
 ## Features
-* *Scaled* will switch the rendering method from a dynamic method where intensity changes based on zoom level, to a static image raster placed atop the map. Temporal heatmaps are unaffected. 
 * *Smoothing* applies a 1D convolution to the data (Applied laterally) to help make a smooth transition between data, at the expense of visual accuracy.
 * *KDE* toggles Kernel Density Estimation when *Scaled* is not enabled, where the value of points will be modified so that denser areas are hotter than sparser ones.
 
@@ -191,6 +206,7 @@ The 3D Protein Model Viewer is accessible by providing a PDB File to the applica
 * *Opacity* defines the opacity of the surface
 
 ### Customization
+* *Model #* defines what Model to use within the PDB, if the PDB has multiple models.
 * *Styles* defines the rendering style of the model.
 * *Surface Type* defines the type of surface that should be drawn over the model.
 * *Thickness* only applies to the *Cartoon Style*, and specifies the cartoon strand thickness.
