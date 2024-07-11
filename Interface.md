@@ -46,7 +46,8 @@ For all aforementioned Heatmap types, except for Spatial, there is additional su
 * *Scaling* controls whether Pairwise and Expression will scale all values by its minimum value—ensuring that values are above 0 and thus do not extend *below* the X-Y plane. 
 * *Opacity* controls the opacity of the bars.
 * *Slices*, used in Image, determine whether 2D projections should be drawn on the XY, XZ, and YZ planes.
-* *Height*, used in Pairwise, can specify whether to use another metric for height values, independent of the coloring.
+* *Height*, used in Pairwise, can specify whether to use another metric for height values, independent of the coloring. The *Cube* option toggles a unique method of rendering, requiring an X, Y, and Z column to compute a pairwise matrix placed on the XY, XZ, and YZ Planes. 
+Additionally, a *Z Axis* feature checkbox is provided in the *Features* section of the application, which toggles the visibility of the Z Axis.
 
 # Expression
 
