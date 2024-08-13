@@ -107,3 +107,6 @@ NanoString requires the following files:
 * An optional FOV file that contains `fov` in the file name.
 * The contents of the `CellLabels` folder (`.tif`)
 * The contents of the `CellComposite` folder (`.png` or `.jpg`)
+
+# Spectral
+Spectral supports .mzML files, which are handled by the `pymzml` library. 

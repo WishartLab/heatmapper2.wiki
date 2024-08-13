@@ -15,13 +15,14 @@ Filtering also ignores the order of columns, which means the internal ordering o
 [[assets/Table.png]]
 *The Table for Example 1 of the Expression Heatmap*
 
-Almost all of the applications within Heatmapper use tables are their inputs. These are internally stored as `pandas.DataFrames`, which means that they can be sourced from either comma-spaced values, tab-separated values, excel spreadsheets, or any format that can be parsed by `pandas.read_table`. With the exception of Spatial, all Tables within Heatmapper can be directly modified; to do this, simply double-click on the cell in the table to modify, and you will be able to input a new value for that cell. When on the table tab, the sidebar is populated with relevant settings:
+Almost all of the applications within Heatmapper use tables are their inputs. These are internally stored as `pandas.DataFrames`, which means that they can be sourced from either comma-spaced values, tab-separated values, excel spreadsheets, or any format that can be parsed by `pandas.read_table`. All Tables within Heatmapper can be directly modified; to do this, simply double-click on the cell in the table to modify, and you will be able to input a new value for that cell. When on the table tab, the sidebar is populated with relevant settings:
 * The *Datatype* radio buttons define what the newly inserted information should be inserted as. For non-name columns, these should be either integers (Whole numbers) or floating (decimal numbers). Trying to place a string in a location where Heatmapper expects data can cause errors. 
 * The *Reset Values* button erases any session modifications made to the table, returning it to the original state. This is useful if modification have caused errors, but values cannot be restored after being reset!
 
 ## Global Settings
 Many of the applications share settings in the Sidebar, which will be discussed in this section. The most important is the Upload/Example inputs, found at the top of the Sidebar. It consists of several components, some of which are conditionally:
-* The *Data Format* link will take you to this About Wiki, where expected data formats are outlined in [Format](https://github.com/WishartLab/heatmapper2/wiki/Format).
+* The *Help* link will take you to the [Interface](https://github.com/WishartLab/heatmapper2/wiki/Interface) page for the current heatmap class.
+* The *Format* link will take you to this About Wiki, where expected data formats are outlined in [Format](https://github.com/WishartLab/heatmapper2/wiki/Format)
 * The *Source File* input defines whether you want to use an Example Input, or you want to upload your own data to Heatmapper. 
 	* When *Example* is chosen, there is a input to select a specific example, alongside an *Info* hyperlink to provide information about that specific example. In a WebAssembly environment, these files are fetched from online; in a Python environment, they are fetched locally.
 	* When *Upload* is chosen, a file-upload input is provided. These dialogues filter allowed files based on supported file extensions (IE `.csv`, `.txt`, etc). If your file is not showing up, it has an incompatible extension. It is usually possible to override this, but there may be unexpected behavior.
@@ -72,6 +73,7 @@ Expression hosts numerous different settings that modifies the output visualizat
 * *Column Dendrogram* will toggle the dendrogram along the Y axis.
 * *X Labels* will toggle the data labels along the X axis.
 * *Y Labels* will toggle the data labels along the Y axis.
+* *Z Labels* will toggle the data labels along the Y axis.
 * *Legend* will toggle the color-bar legend.
 
 ## Dendrogram
@@ -167,12 +169,13 @@ Geocoordinate, like Geomap, has both a static and temporal visualization, which 
 * *Value* specifies which column in the input data has the associated values for each longitude, latitude pair.  If *Uniform* is selected, each data point will be given a uniform value, rather than using values from a column.
 
 ## Heatmap
-* *Render* defines the rendering mode when *Scaled* is disabled in the *Features* menu. In *Raster* mode, the data is drawn as an image, and then plotted to the map, whereas in *Vector* mode, each data point is drawn as an individual circle directly to the map. *Raster* is faster, but less accurate, whereas *Vector* is more precise, but can be slower and there can be overlapping artifacts at high zoom. *Render* does not apply to temporal heatmaps. *Raster* has two modes, a Scale and Non-Scale mode; in Scaled, the intensity of values are increased proportionally to the zoom of the  map.
+* *Render* defines the rendering mode. In *Raster* mode, the data is drawn as an image, and then plotted to the map, whereas in *Vector* mode, each data point is drawn as an individual circle directly to the map. *Raster* is faster, but less accurate, whereas *Vector* is more precise, but can be slower and there can be overlapping artifacts at high zoom. *Render* does not apply to temporal heatmaps.
+* *Shape* defines the shape applied to the vector renderer. Circles are good for non-contiguous data, whereas Rectangles are better for contiguous data.
 * *Map* determines the underlying map type. OpenStreetMap is map used in the original Heatmapper, where CartoDB is a more modern,  grayscale map type.
 * *Size* defines how large each point on the map are visualized. This value fluctuates between Temporal/Static and Scaled/Non-Scaled heatmaps.
 * *Opacity* defines the opacity of the heatmap overlain on the underlying image. Lower values make the background image more visible.
 * *Blurring* defines how much points within a similar location bleed into one another. This can make the heatmap appear more homogeneous, rather than being made up of individual points. 
-* *Scaling* is used when *Raster* is used for *Rendering*, and specifies an arbitrary offset to shift the data to better align on the map.
+* *Inter* defines an Interpolation value to apply to the data, improving blending between data; this option may provide artifacts if the data is not contiguous. 
 
 ## Range of Interest
 * *Range of Interest* defines a minimum and maximum bound to which data in the input will be disregarded if it falls below or above respectively. Note that for Temporal Choropleth’s, these values are applied universally, even if there is a unique column for time stamp.
@@ -181,7 +184,6 @@ Geocoordinate, like Geomap, has both a static and temporal visualization, which 
 * The twin numerical input define the lower and upper bound respectively.
 
 ## Features
-* *Smoothing* applies a 1D convolution to the data (Applied laterally) to help make a smooth transition between data, at the expense of visual accuracy.
 * *KDE* toggles Kernel Density Estimation when *Scaled* is not enabled, where the value of points will be modified so that denser areas are hotter than sparser ones.
 
 ## Other
@@ -317,3 +319,20 @@ Co-Occurrence has two different forms of visualization:
 * *Cluster*, only available if *Graph Type* is set to *Line* specifies which Cluster should be used for the line plot.
 * *Distance Interval* defines the interval at which co-occurrence is computed. See [Here](https://squidpy.readthedocs.io/en/stable/api/squidpy.gr.co_occurrence.html)
 * *Splits* defines the number of splits in which to divide spatial coordinates. Leaving it at $0$ will tell Heatmapper to automatically choose a sensible value. See [Here](https://squidpy.readthedocs.io/en/stable/api/squidpy.gr.co_occurrence.html)
+# Spectral
+[[assets/Spectral.png]]
+*The Spectral Heatmapper* 
+
+The Spectral Heatmap has two modes of visualization, both of which share the same set of features and customization.
+
+## Heatmap
+* *Text* defines the text size of the heatmaps.
+* *Map* defines the Color Map used.
+* *Peak Type* defines what method to use to generate peaks in the data.
+* *Contour Size* is used only on the main heatmap, and defines the interpolation size of the heatmap. Higher values are more accurate, but are more computationally expensive to generate.
+
+## Features
+* *X Labels* will toggle the data labels along the X axis.
+* *Y Labels* will toggle the data labels along the Y axis.
+* *Z Labels* will toggle the data labels along the Z axis.
+* *Legend* will toggle the color-bar legend

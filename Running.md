@@ -30,11 +30,12 @@ Heatmapper is hosted [Here](http://http://heatmapper2.ca/), and you can access e
 | ------------- | --------------------- | -------------------------- |
 | Expression    | Yes                   | http://heatmapper2.ca:8000 |
 | Pairwise      | Yes                   | http://heatmapper2.ca:8001 |
-| Image         | Yes                   | http://heatmapper2.ca:8002  |
-| Geomap        | Yes                   | http://heatmapper2.ca:8003  |
-| Geocoordinate | Yes                   | http://heatmapper2.ca:8004  |
-| 3D            | No                    | http://heatmapper2.ca:8005  |
-| Spatial       | No                    | http://heatmapper2.ca:8006  |
+| Image         | Yes                   | http://heatmapper2.ca:8002 |
+| Geomap        | Yes                   | http://heatmapper2.ca:8003 |
+| Geocoordinate | Yes                   | http://heatmapper2.ca:8004 |
+| 3D            | Partially             | http://heatmapper2.ca:8005 |
+| Spatial       | No                    | http://heatmapper2.ca:8006 |
+| Spectral      | Yes                   | http://heatmapper2.ca:8007 |
 
 As with WebAssembly, there are both advantages and disadvantages of this approach. Some advantages include:
 1. Computation is off-loaded to the server. This means the connecting computer does not need to process any data, so the server can be faster so long as its not congested. Additionally, there is no wait-time when connecting to the site besides network latency.
@@ -71,7 +72,7 @@ To exit from the virtual environment, simply run `deactivate`. From here, we can
 
 | Setup         | Dependencies                                                                                  |
 | ------------- | --------------------------------------------------------------------------------------------- |
-| Common        | `pip install shiny shinylive matplotlib scipy pandas`                                         |
+| Common        | `pip install shiny shinylive matplotlib scipy pandas openpyxl`                                |
 | Expression    | -                                                                                             |
 | Pairwise      | `pip install biopython`                                                                       |
 | Image         | -                                                                                             |
@@ -79,6 +80,7 @@ To exit from the virtual environment, simply run `deactivate`. From here, we can
 | Geocoordinate | `pip install folium branca certifi xyzservices scipy`                                         |
 | 3D            | `pip install pyvista trame vtk trame-vtk meshio pywebview trame-vuetify nest_asyncio py3Dmol` |
 | Spatial       | `pip install squidpy anndata scanpy scikit-misc`                                              |
+| Spectral      | `pip install pymzml`                                                                          |
 
 Next, you’ll need to download Heatmapper from GitHub. You can either download it from https://github.com/WishartLab/heatmapper2, clicking on the *Code* button, and then *Download ZIP*, or through `git`:
 
