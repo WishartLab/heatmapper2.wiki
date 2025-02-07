@@ -18,7 +18,7 @@ There are also some disadvantages of WebAssembly that should be noted:
 1. Initial Loading Time: To run Heatmapper with WebAssembly, the browser will need to fetch the source files, initialize an environment to run it, and setup any dependencies that the program needs. This results in a loading period, which—depending on processing and network speed—can take a few seconds. Fortunately, these can be remedied through caching, so reloading the application or opening another one will usually take less time.
 2. A client-side application does all the processing on the client computer. For computationally expensive tasks or large input files, this can exhaust your system resources. 
 
-Heatmapper will automatically determine if your system can run WebAssembly, and will serve you the WebAssembly version by default. If the URL of the project is at https://wishartlab.github.io/heatmapper2, you’re running Heatmapper in WebAssembly.
+Heatmapper will automatically determine if your system can run WebAssembly, and will serve you the WebAssembly version by default. If the URL of the project is at https://heatmapper2.ca, you’re running Heatmapper in WebAssembly.
 
 # Server-Side PyShiny
 
