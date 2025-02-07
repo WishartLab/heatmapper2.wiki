@@ -24,18 +24,18 @@ Heatmapper will automatically determine if your system can run WebAssembly, and 
 
 If your system lacks the capabilities to run Heatmapper in WebAssembly, or the application doesn’t support running within that environment, there is also an instance of Heatmapper hosted as a typical server-side application; this setup is identical to how the old Heatmapper was deployed. This is a compatibility version, so it’s recommended to use the WebAssembly version unless you either lack the minimum requirements, or do not have the system resources to run the application client-side.
 
-Heatmapper is hosted [Here](http://http://heatmapper2.ca/), and you can access each heatmap application with the following table:
+Heatmapper is hosted [Here](https://server.heatmapper2.ca/), and you can access each heatmap application with the following table:
 
-| Heatmap       | Works in WebAssembly? | URL                        |
-| ------------- | --------------------- | -------------------------- |
-| Expression    | Yes                   | http://heatmapper2.ca:8000 |
-| Pairwise      | Yes                   | http://heatmapper2.ca:8001 |
-| Image         | Yes                   | http://heatmapper2.ca:8002 |
-| Geomap        | Yes                   | http://heatmapper2.ca:8003 |
-| Geocoordinate | Yes                   | http://heatmapper2.ca:8004 |
-| 3D            | Partially             | http://heatmapper2.ca:8005 |
-| Spatial       | No                    | http://heatmapper2.ca:8006 |
-| Spectral      | Yes                   | http://heatmapper2.ca:8007 |
+| Heatmap       | Works in WebAssembly? | URL                                        |
+| ------------- | --------------------- | ------------------------------------------ |
+| Expression    | Yes                   | http://server.heatmapper2.ca/expression    |
+| Pairwise      | Yes                   | http://server.heatmapper2.ca/pairwise      |
+| Image         | Yes                   | http://server.heatmapper2.ca/image         |
+| Geomap        | Yes                   | http://server.heatmapper2.ca/geomap        |
+| Geocoordinate | Yes                   | http://server.heatmapper2.ca/geocoordinate |
+| 3D            | Partially             | http://server.heatmapper2.ca/3d            |
+| Spatial       | No                    | http://server.heatmapper2.ca/spatial       |
+| Spectral      | Yes                   | http://server.heatmapper2.ca/spectral      |
 
 As with WebAssembly, there are both advantages and disadvantages of this approach. Some advantages include:
 1. Computation is off-loaded to the server. This means the connecting computer does not need to process any data, so the server can be faster so long as its not congested. Additionally, there is no wait-time when connecting to the site besides network latency.
