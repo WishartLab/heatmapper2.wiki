@@ -50,7 +50,7 @@ However, there are some significant disadvantages as well:
 
 Finally, Heatmapper can be run as any regular Python application on your local computer. This combines the best of both worlds, with a local program without worry of server-congestion, and with near-universal compatibility. However, this approach requires setup of Python and Heatmapper’s Dependencies, which are outlined in this section. For most users, this is not a recommended way of running Heatmapper. 
 
-Firstly, you’ll need to download [Python](https://www.python.org/downloads/). Heatmapper is programmed with Python 3.11, but can technically be run with Python 3.8. However, some libraries used by Heatmapper may not be compatible with older versions; Python 3.12 is not currently supported.
+Firstly, you’ll need to download [Python](https://www.python.org/downloads/). Heatmapper is programmed with Python 3.11. Some libraries used by Heatmapper may not be compatible with older Python versions, and Python 3.12 is not currently supported.
 
 It’s highly recommended to setup a virtual environment (or `venv`), as this will ensure `pip` is available, and prevent cluttering/conflicting with any system packages. To setup a virtual environment with python:
 
