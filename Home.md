@@ -1,3 +1,7 @@
+> [!WARNING]  
+> GitHub uses cookies to provide services and site functionality. For more information, see the [GitHub General Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).  
+<br>
+
 # Heatmapper 2
 
 Welcome to the Heatmapper Documentation! This documentation refers to [Heatmapper 2](https://wishartlab.github.io/heatmapper2). If you’re using the older, R-Based Heatmapper hosted at [http://heatmapper.ca](http://heatmapper.ca), you should looked [here](http://heatmapper.ca/about/instructions/) for relevant information.
