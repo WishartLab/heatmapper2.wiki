@@ -1,3 +1,8 @@
+> [!WARNING]  
+> GitHub uses cookies to provide services and site functionality. For more information, see the [GitHub General Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).  
+<br>
+
+
 # Overview
 
 Heatmapper can run in three different situations, all with their own advantages and disadvantages to consider. The first two methods run within your web browser, a WebAssembly, client-side version, and a PyShiny, server-side version. These are the recommended version to use, and the application will automatically select an appropriate version depending on which sub-project is being loaded, and what the capabilities of the client system and browser. 
