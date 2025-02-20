@@ -1,3 +1,7 @@
+> [!WARNING]  
+> GitHub uses cookies to provide services and site functionality. For more information, see the [GitHub General Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).  
+<br>
+
 # Overview
 
 This documentation is for individuals either wanting to contribute to Heatmapper, or deploy it to a server. 
