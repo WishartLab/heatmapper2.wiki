@@ -1,3 +1,8 @@
+> [!WARNING]  
+> GitHub uses cookies to provide services and site functionality. For more information, see the [GitHub General Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).  
+<br>
+
+
 # Overview
 
 Heatmapper largely works on tables, internally represented as `pandas.DataFrame` objects. For that reason, most of the applications support the following file types:
