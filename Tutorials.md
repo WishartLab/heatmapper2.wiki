@@ -35,4 +35,4 @@ Expression heat maps use WebAssembly, which may take a few seconds to load compl
 
 If you are using a browser that does not support WebAssembly (e.g. Internet Explorer or Opera Mini), you can check out [Expression heat maps on the server](https://server.heatmapper2.ca/expression).  
 
-Check out this [Expression video tutorial](https://drive.google.com/file/d/1ffqLbgdKCqJSsv3tDBNRXLOxs5uQzcfS/view?usp=sharing) made by BIOIN 401 student YeaJin Ko!
+Thanks to YeaJin Ko for preparing this [Expression video tutorial](https://drive.google.com/file/d/1ffqLbgdKCqJSsv3tDBNRXLOxs5uQzcfS/view?usp=sharing).
