@@ -22,6 +22,7 @@ If "Distance" is selected, you can change the distance metric used via the "Dist
 6) If your input data is a PDB file, you can specify which chain in the PDB you would like to visualize. 
 7) If your input data is a FASTA file, you can specify the length of K-mer to use.
 <img width="1426" alt="Pairwise-Walkthrough-02" src="https://github.com/user-attachments/assets/95c55c15-c6d3-4958-9c92-74926d58e180" />
+
 Further settings and download options can be viewed by scrolling down in the sidebar. Find out more about these settings in the [Interface section of this wiki](https://github.com/WishartLab/heatmapper2/wiki/Interface#pairwise).
 
 ### Table
