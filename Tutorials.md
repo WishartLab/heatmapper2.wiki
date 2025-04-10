@@ -23,7 +23,8 @@ If "Distance" is selected, you can change the distance metric used via the "Dist
 7) If your input data is a FASTA file, you can specify the length of K-mer to use.
 <img width="1426" alt="Pairwise-Walkthrough-02" src="https://github.com/user-attachments/assets/95c55c15-c6d3-4958-9c92-74926d58e180" />
 
-Further settings and download options can be viewed by scrolling down in the sidebar. Find out more about these settings in the [Interface section of this wiki](https://github.com/WishartLab/heatmapper2/wiki/Interface#pairwise).
+Further settings and download options can be viewed by scrolling down in the sidebar. User settings can be downloaded as a .txt, .csv, .tsv, or .xlsx file for future reference.  
+Find out more about settings in the [Interface section of this wiki](https://github.com/WishartLab/heatmapper2/wiki/Interface#pairwise).
 
 ### Table
 8) To view the data itself, navigate to the "Table" tab. Here you can view the input data, download the input data, and even modify values, with changes reflected in the visualized heat map.
